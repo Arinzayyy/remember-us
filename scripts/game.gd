@@ -35,7 +35,6 @@ var _pending_state: int = State.PLAYING
 # --- memory gate state ---
 var question := {}
 var locks := [-1, -1]            # locked-in answer index per player, -1 = not locked
-var cursors := [0, 0]
 var mash_counts := [0, 0]
 var mash_time := 0.0
 var mash_winner := -1
@@ -49,6 +48,7 @@ var lbl_sub: Label
 var lbl_hint: Label
 var charge_bar: ColorRect
 var charge_bg: ColorRect
+var backdrop: ColorRect
 var mash_bar: ColorRect
 var mash_bg: ColorRect
 var option_labels: Array = []
@@ -95,8 +95,8 @@ func _build_world() -> void:
 	add_child(sun)
 
 	camera = Camera3D.new()
-	camera.position = Vector3(0, 6, 17)
-	camera.rotation_degrees = Vector3(-14, 0, 0)   # the slight HD-2D angle
+	camera.position = Vector3(0, 4.5, 13)
+	camera.rotation_degrees = Vector3(-7, 0, 0)   # the slight HD-2D angle
 	add_child(camera)
 
 	# Ground segments — the gap between 22 and 30 is the sadness pit.
@@ -270,21 +270,19 @@ func _apply_solve(o: Dictionary) -> void:
 # ============================================================ MEMORY GATE ====
 func _begin_question() -> void:
 	locks = [-1, -1]
-	cursors = [0, 0]
 	_set_state(State.GATE_QUESTION)
 
 
 func _process_question() -> void:
+	# Direct key → option. No cursor is ever drawn, so neither of you can see
+	# what the other is picking. You have to actually not know.
 	for i in 2:
 		if locks[i] != -1:
 			continue
-		var pre := "p%d_" % (i + 1)
-		if Input.is_action_just_pressed(pre + "left"):
-			cursors[i] = wrapi(cursors[i] - 1, 0, question["options"].size())
-		if Input.is_action_just_pressed(pre + "right"):
-			cursors[i] = wrapi(cursors[i] + 1, 0, question["options"].size())
-		if Input.is_action_just_pressed(pre + "action") or Input.is_action_just_pressed(pre + "jump"):
-			locks[i] = cursors[i]
+		for opt in question["options"].size():
+			if Input.is_action_just_pressed("p%d_opt_%d" % [i + 1, opt + 1]):
+				locks[i] = opt
+				break
 
 	if locks[0] != -1 and locks[1] != -1:
 		if locks[0] == locks[1]:
@@ -354,7 +352,7 @@ func _flash(title: String, sub: String, next_state: int) -> void:
 func _update_camera(delta: float) -> void:
 	var mid := (p1.global_position + p2.global_position) * 0.5
 	var spread := absf(p1.global_position.x - p2.global_position.x)
-	var target := Vector3(mid.x, maxf(mid.y, 0.0) + 5.0, 15.0 + spread * 0.45)
+	var target := Vector3(mid.x, maxf(mid.y, 1.0) + 2.6, 13.0 + spread * 0.5)
 	camera.position = camera.position.lerp(target, clampf(delta * 4.0, 0, 1))
 
 
@@ -362,6 +360,13 @@ func _update_camera(delta: float) -> void:
 func _build_hud() -> void:
 	hud = CanvasLayer.new()
 	add_child(hud)
+
+	# Dimmer behind every overlay state, so text is always readable over the scene.
+	backdrop = ColorRect.new()
+	backdrop.color = Color(0.05, 0.05, 0.09, 0.82)
+	backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)
+	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud.add_child(backdrop)
 
 	lbl_p1 = _mklabel(24, HORIZONTAL_ALIGNMENT_LEFT)
 	lbl_p1.set_anchors_preset(Control.PRESET_TOP_LEFT)
@@ -399,23 +404,24 @@ func _build_hud() -> void:
 	hud.add_child(lbl_sub)
 
 	for i in 4:
-		var l := _mklabel(26, HORIZONTAL_ALIGNMENT_CENTER)
-		l.position = Vector2(140 + i * 250, 400)
-		l.size = Vector2(240, 100)
+		var l := _mklabel(25, HORIZONTAL_ALIGNMENT_CENTER)
+		l.position = Vector2(100 + i * 270, 420)
+		l.size = Vector2(250, 120)
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		hud.add_child(l)
 		option_labels.append(l)
 
+	# Tug-of-war: her colour is the whole bar, his fills over it from the left.
 	mash_bg = ColorRect.new()
-	mash_bg.color = Color(1, 1, 1, 0.13)
-	mash_bg.position = Vector2(240, 400)
-	mash_bg.size = Vector2(800, 44)
+	mash_bg.color = Color(0.75, 0.40, 0.52)
+	mash_bg.position = Vector2(240, 420)
+	mash_bg.size = Vector2(800, 48)
 	hud.add_child(mash_bg)
 
 	mash_bar = ColorRect.new()
 	mash_bar.color = Color(0.29, 0.47, 0.75)
-	mash_bar.position = Vector2(240, 400)
-	mash_bar.size = Vector2(400, 44)
+	mash_bar.position = Vector2(240, 420)
+	mash_bar.size = Vector2(400, 48)
 	hud.add_child(mash_bar)
 
 	lbl_hint = _mklabel(19, HORIZONTAL_ALIGNMENT_CENTER)
@@ -444,6 +450,7 @@ func _update_hud() -> void:
 	mash_bar.visible = showing_mash
 	charge_bg.visible = state == State.PLAYING
 	charge_bar.visible = state == State.PLAYING
+	backdrop.visible = state != State.PLAYING
 
 	# Each player is shown ONLY their own feeling. Saying it out loud is the game.
 	lbl_p1.text = "HE  ›  " + Emotions.name_of(p1.current_emotion)
@@ -468,28 +475,18 @@ func _update_hud() -> void:
 			lbl_center.text = "THE GATE ASKS"
 			lbl_sub.text = str(question["text"])
 			for i in option_labels.size():
-				var txt := str(question["options"][i])
-				var marks := ""
-				if locks[0] == -1 and cursors[0] == i:
-					marks += " ‹H"
-				if locks[1] == -1 and cursors[1] == i:
-					marks += " ‹S"
-				option_labels[i].text = txt + marks
-				option_labels[i].add_theme_color_override("font_color",
-					Color(1, 1, 1) if marks != "" else Color(0.62, 0.62, 0.68))
-			var waiting := PackedStringArray()
-			if locks[0] == -1:
-				waiting.append("HE")
-			if locks[1] == -1:
-				waiting.append("SHE")
-			lbl_hint.text = ("Locked in. Waiting…" if waiting.is_empty()
-				else "Choose privately, then lock in (F / RShift). Waiting on: " + ", ".join(waiting))
+				option_labels[i].text = "%d\n%s" % [i + 1, str(question["options"][i])]
+				option_labels[i].add_theme_color_override("font_color", Color(0.88, 0.88, 0.92))
+			var status := PackedStringArray()
+			status.append("HE: LOCKED IN" if locks[0] != -1 else "HE: choosing…")
+			status.append("SHE: LOCKED IN" if locks[1] != -1 else "SHE: choosing…")
+			lbl_hint.text = "Pick in secret — HE presses 1-4, SHE presses 7-0.        " + "   ·   ".join(status)
 		State.MASH_OFF:
 			lbl_center.text = "YOU DISAGREE"
 			lbl_sub.text = "Whoever fights harder decides what happened."
-			var total: int = maxi(1, mash_counts[0] + mash_counts[1])
-			var frac := float(mash_counts[0]) / float(total)
-			mash_bar.size.x = 800.0 * clampf(frac, 0.02, 0.98)
+			var total: int = mash_counts[0] + mash_counts[1]
+			var frac := 0.5 if total == 0 else float(mash_counts[0]) / float(total)
+			mash_bar.size.x = 800.0 * clampf(frac, 0.03, 0.97)
 			lbl_hint.text = "MASH!   HE: F   ·   SHE: RShift   —   %.1fs" % maxf(mash_time, 0.0)
 		State.COMPLETE:
 			lbl_center.text = "END OF PROTOTYPE"

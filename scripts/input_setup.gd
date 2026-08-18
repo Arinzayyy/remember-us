@@ -38,6 +38,21 @@ func _ready() -> void:
 		_pad_btn(p + "sadness", i, JOY_BUTTON_DPAD_DOWN)
 		_pad_btn(p + "love",    i, JOY_BUTTON_DPAD_RIGHT)
 
+	# ---- MEMORY-GATE ANSWERS ----
+	# Direct-to-option keys, deliberately: a moving cursor would show your
+	# partner what you're hovering, and the whole point is that they can't see.
+	# These reuse the emotion keys — emotions aren't used during a gate.
+	_action("p1_opt_1", [KEY_1]); _action("p1_opt_2", [KEY_2])
+	_action("p1_opt_3", [KEY_3]); _action("p1_opt_4", [KEY_4])
+	_action("p2_opt_1", [KEY_7]); _action("p2_opt_2", [KEY_8])
+	_action("p2_opt_3", [KEY_9]); _action("p2_opt_4", [KEY_0])
+	for i in 2:
+		var p := "p%d_opt_" % (i + 1)
+		_pad_btn(p + "1", i, JOY_BUTTON_DPAD_LEFT)
+		_pad_btn(p + "2", i, JOY_BUTTON_DPAD_DOWN)
+		_pad_btn(p + "3", i, JOY_BUTTON_DPAD_RIGHT)
+		_pad_btn(p + "4", i, JOY_BUTTON_DPAD_UP)
+
 	# ---- SHARED ----
 	_action("restart", [KEY_R])
 	_action("quit_game", [KEY_ESCAPE])
