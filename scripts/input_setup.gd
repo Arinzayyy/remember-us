@@ -56,6 +56,9 @@ func _ready() -> void:
 	# ---- SHARED ----
 	_action("restart", [KEY_R])
 	_action("quit_game", [KEY_ESCAPE])
+	_action("skip_tutorial", [KEY_TAB])
+	for i in 2:
+		_pad_btn("skip_tutorial", i, JOY_BUTTON_START)
 
 
 func _action(name: String, keys: Array) -> void:

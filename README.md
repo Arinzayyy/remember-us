@@ -24,6 +24,22 @@ To quit: **Esc**. To restart at any time: **R**.
 
 ---
 
+## The tutorial
+
+The game opens with a built-in tutorial written for someone who has never played a game before.
+It teaches **one thing at a time**, and each player gets their own ✓ tick so the newer player can
+see she did it right instead of waiting to be told. Nothing in it can be failed.
+
+It walks through: walking → jumping → standing together → conjuring a feeling together →
+**deliberately getting it wrong** → being carried → being launched.
+
+That fifth step is on purpose: the first mistake you make should happen while someone is
+telling you to make it, so the first *real* mistake later feels familiar instead of alarming.
+
+Press **Tab** (or Start on a gamepad) to skip it.
+
+---
+
 ## Controls
 
 Two people, one keyboard. **Or** plug in two gamepads and they just work.
@@ -101,6 +117,11 @@ Play it together, then compare notes. The things that actually matter:
 - Was the mash-off funny? Did losing it sting in a good way or a bad way?
 - Five seconds — too long, too short?
 
+**The tutorial (ask her, not yourself)**
+- Was any step confusing? Which one?
+- Did she ever feel talked down to, or rushed?
+- Was there a moment she felt like she "got it"? Where?
+
 **And the honest one:** at any point, were you bored? Where exactly?
 
 ---
@@ -135,6 +156,7 @@ scenes/main.tscn       entry point (just a root node + game.gd)
 scripts/game.gd        level construction, emotion sync, gate, mash-off, HUD
 scripts/player.gd      one adventurer — movement, carry, feeling
 scripts/emotions.gd    the three verbs and the mismatch results
+scripts/tutorial.gd    the beginner tutorial — steps, checks, on-screen prompts
 scripts/input_setup.gd all key/gamepad bindings, in one readable place
 ```
 

@@ -69,11 +69,22 @@ const QUESTIONS := [
 ]
 
 
+var tutorial: Tutorial
+
+
 func _ready() -> void:
 	randomize()
 	_build_world()
 	_build_hud()
 	question = QUESTIONS[randi() % QUESTIONS.size()]
+
+	tutorial = Tutorial.new()
+	add_child(tutorial)
+	tutorial.setup(self, hud)
+	tutorial.finished.connect(func() -> void:
+		_flash("That's everything.",
+			"Go right. The wall of leaves ahead is extremely flammable.",
+			State.PLAYING))
 
 
 # ============================================================== WORLD BUILD ==
@@ -207,8 +218,9 @@ func _handle_carry() -> void:
 	if Input.is_action_just_pressed("p1_action"):
 		if p1.carrying != null:
 			p1.release_carry(true)
-		else:
-			p1.try_carry(p2)
+			tutorial.notify("launch")
+		elif p1.try_carry(p2):
+			tutorial.notify("carry")
 	# She can drop out of the carry herself — she is never cargo.
 	if Input.is_action_just_pressed("p2_action") and p2.carried_by != null:
 		p1.release_carry(false)
@@ -229,9 +241,12 @@ func _handle_conjure(delta: float) -> void:
 
 func _resolve_conjure(a: int, b: int) -> void:
 	if a != b:
+		tutorial.notify("conjure_mismatch")
 		var res: Array = Emotions.mismatch_result(a, b)
 		_flash(res[0], res[1], State.PLAYING)
 		return
+
+	tutorial.notify("conjure_match")
 
 	# They agreed. Does anything nearby respond to that feeling?
 	var mid := (p1.global_position + p2.global_position) * 0.5
@@ -469,6 +484,8 @@ func _update_hud() -> void:
 			var far := p1.global_position.distance_to(p2.global_position) > CONJURE_RANGE
 			if p1.current_emotion >= 0 and p2.current_emotion >= 0 and far:
 				lbl_hint.text = "Too far apart to conjure — get close to each other."
+			elif tutorial != null and tutorial.active:
+				lbl_hint.text = ""   # one instruction at a time; the tutorial owns the screen
 			else:
 				lbl_hint.text = "HE: A/D move · W jump · F carry+launch · 1/2/3 feel     ·     SHE: ←/→ move · ↑ jump · RShift · 8/9/0 feel"
 		State.GATE_QUESTION:
