@@ -64,8 +64,18 @@ var STEPS := [
 		"mode": "event",
 	},
 	{
-		"say": "Now launch her. She goes much higher this way than she can alone.",
-		"keys": "HE:  F  again",
+		"say": "Now aim. HOLD F and a line of dots shows exactly where she'll go.\nLet go of F to throw her along it.",
+		"keys": "HE:  hold F, then release",
+		"mode": "event",
+	},
+	{
+		"say": "One more. Right after he throws you, you get a second jump in mid-air.\nSHE: get thrown again, and press ↑ while you're flying.",
+		"keys": "HE:  throw her           SHE:  ↑  in the air",
+		"mode": "event",
+	},
+	{
+		"say": "Last thing — your bow. Fire it at a wall and the line becomes\nsomething HE can walk across. You're the one who opens the way.",
+		"keys": "SHE:  Right Shift",
 		"mode": "event",
 	},
 ]
@@ -146,6 +156,8 @@ func notify(what: String) -> void:
 		4: expected = "conjure_mismatch"
 		5: expected = "carry"
 		6: expected = "launch"
+		7: expected = "air_jump"
+		8: expected = "bow"
 	if what == expected:
 		did["event"] = true
 

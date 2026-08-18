@@ -14,6 +14,10 @@ const CHARGE_TIME := 0.85       ## seconds of both-channeling before it resolves
 const OBSTACLE_REACH := 7.0     ## how near an obstacle must be to respond
 const MASH_WINDOW := 5.0        ## fixed window — NOT first-to-fill (Remote Play fairness)
 const MESSAGE_TIME := 2.6
+const AIM_MIN_DEG := 18.0       ## flattest throw
+const AIM_MAX_DEG := 78.0       ## steepest throw
+const AIM_SWEEP_SPEED := 62.0   ## degrees/second the aim arrow sweeps while he holds
+const ARC_DOTS := 22
 # ----------------------------------------------------------------------------
 
 enum State { PLAYING, GATE_QUESTION, MASH_OFF, MESSAGE, COMPLETE }
@@ -26,10 +30,19 @@ var camera: Camera3D
 var obstacles: Array = []        # each: {node, emotion, solved, label}
 var gate_node: Node3D
 var gate_solved := false
-var goal_x := 58.0
+var goal_x := 76.0
 
 var charge := 0.0
 var message_timer := 0.0
+
+# --- throw aiming ---
+var aiming := false
+var aim_deg := AIM_MIN_DEG
+var aim_sweep_dir := 1.0
+var arc_dots: Array = []
+
+# --- her bow lines ---
+var bridges: Array = []
 var _pending_state: int = State.PLAYING
 
 # --- memory gate state ---
@@ -81,6 +94,7 @@ func _ready() -> void:
 	tutorial = Tutorial.new()
 	add_child(tutorial)
 	tutorial.setup(self, hud)
+	p2.air_jumped.connect(func() -> void: tutorial.notify("air_jump"))
 	tutorial.finished.connect(func() -> void:
 		_flash("That's everything.",
 			"Go right. The wall of leaves ahead is extremely flammable.",
@@ -110,9 +124,17 @@ func _build_world() -> void:
 	camera.rotation_degrees = Vector3(-7, 0, 0)   # the slight HD-2D angle
 	add_child(camera)
 
-	# Ground segments — the gap between 22 and 30 is the sadness pit.
-	_slab(Vector3(-6, -1, 0), Vector3(60, 2, 8), Color(0.34, 0.40, 0.34))
-	_slab(Vector3(43, -1, 0), Vector3(36, 2, 8), Color(0.34, 0.40, 0.34))
+	# Ground: three platforms.
+	#   A: -22 → 20   (tutorial, foliage)
+	#   [ sadness pit 20 → 30 ]
+	#   B:  30 → 44   (heavy block, and the launch pad)
+	#   [ THE BIG GAP 44 → 60 — impossible without the throw ]
+	#   C:  60 → 80   (gate, goal)
+	# Gap width is tuned so a flat throw falls just short and a steep one drops
+	# into it: roughly 30°–55° carries, and her mid-air jump rescues near misses.
+	_slab(Vector3(-1, -1, 0), Vector3(42, 2, 8), Color(0.34, 0.40, 0.34))
+	_slab(Vector3(37, -1, 0), Vector3(14, 2, 8), Color(0.34, 0.40, 0.34))
+	_slab(Vector3(70, -1, 0), Vector3(20, 2, 8), Color(0.34, 0.40, 0.34))
 
 	# --- ANGER: a wall of foliage ---
 	var foliage := _slab(Vector3(14, 1.5, 0), Vector3(1.6, 5, 6), Color(0.24, 0.52, 0.26))
@@ -120,20 +142,27 @@ func _build_world() -> void:
 		"solve_text": "The leaves catch and curl away to nothing."})
 
 	# --- SADNESS: a pit that needs filling ---
-	var water := _slab(Vector3(26, -6.0, 0), Vector3(9, 1.2, 6), Color(0.30, 0.55, 0.90))
+	var water := _slab(Vector3(25, -6.0, 0), Vector3(10, 1.2, 6), Color(0.30, 0.55, 0.90))
 	obstacles.append({"node": water, "emotion": Emotions.SADNESS, "solved": false,
-		"rise_to": -0.4, "solve_text": "You both cry. The pit fills. It is not dignified."})
+		"rise_to": -0.5, "solve_text": "You both cry. The pit fills. It is not dignified."})
 
 	# --- LOVE: something far too heavy ---
-	var heavy := _slab(Vector3(38, 1.2, 0), Vector3(3, 4.4, 5), Color(0.55, 0.50, 0.60))
+	var heavy := _slab(Vector3(36, 1.2, 0), Vector3(3, 4.4, 5), Color(0.55, 0.50, 0.60))
 	obstacles.append({"node": heavy, "emotion": Emotions.LOVE, "solved": false,
-		"move_to": Vector3(38, 8.5, 0), "solve_text": "It lifts like it weighs nothing."})
+		"move_to": Vector3(36, 8.5, 0), "solve_text": "It lifts like it weighs nothing."})
+
+	# --- THE BIG GAP: he throws her across, she fires a line back for him ---
+	# Nothing to solve here. It only opens if both of them act, in turn.
+	# Her arrow bites into the sheer face of platform B across the gap, so her
+	# line lands flush with both ledges and he can simply walk it.
 
 	# --- The memory gate ---
-	gate_node = _slab(Vector3(48, 2.0, 0), Vector3(1.2, 6, 6), Color(0.85, 0.78, 0.45))
+	gate_node = _slab(Vector3(68, 2.0, 0), Vector3(1.2, 6, 6), Color(0.85, 0.78, 0.45))
 
 	# --- Goal marker ---
 	_slab(Vector3(goal_x, 0.6, 0), Vector3(2, 3.2, 2), Color(0.95, 0.90, 0.55))
+
+	_build_arc_dots()
 
 	p1 = _spawn_player(1, Vector3(0, 2, 0))
 	p2 = _spawn_player(2, Vector3(3, 2, 0))
@@ -195,11 +224,15 @@ func _process(delta: float) -> void:
 
 
 func _process_playing(delta: float) -> void:
-	_handle_carry()
+	_handle_carry(delta)
 	_handle_conjure(delta)
 
+	# Her bow — only when she's on her own feet.
+	if Input.is_action_just_pressed("p2_action") and p2.carried_by == null:
+		_fire_bow()
+
 	# Reaching the gate together triggers the memory gate.
-	if not gate_solved and p1.global_position.x > 45.5 and p2.global_position.x > 45.5:
+	if not gate_solved and p1.global_position.x > 65.5 and p2.global_position.x > 65.5:
 		_begin_question()
 
 	if gate_solved and min(p1.global_position.x, p2.global_position.x) > goal_x - 1.5:
@@ -207,23 +240,134 @@ func _process_playing(delta: float) -> void:
 
 	# Falling off the world is cheap and shared — never punishing.
 	for p in [p1, p2]:
-		if p.global_position.y < -14.0:
+		if p.global_position.y < -16.0:
 			p.velocity = Vector3.ZERO
-			p.global_position = Vector3(clamp(p.global_position.x, -4, 44), 4, 0)
+			p.air_jumps_left = 0
+			p.global_position = Vector3(_safe_x(p.global_position.x), 4, 0)
 
 
-func _handle_carry() -> void:
-	# He carries her. Pressing action again LAUNCHES her — his strength plus
-	# her jump reaches what neither of them can alone.
-	if Input.is_action_just_pressed("p1_action"):
-		if p1.carrying != null:
-			p1.release_carry(true)
-			tutorial.notify("launch")
-		elif p1.try_carry(p2):
+## Put them back on the nearest solid ground, never further forward than they got.
+func _safe_x(x: float) -> float:
+	var platforms := [[-20.0, 19.0], [31.0, 43.0], [61.0, 79.0]]
+	var best := -18.0
+	var best_d := INF
+	for pl in platforms:
+		var clamped: float = clampf(x, pl[0], pl[1])
+		var d: float = absf(clamped - x)
+		if d < best_d:
+			best_d = d
+			best = clamped
+	return best
+
+
+func _handle_carry(delta: float) -> void:
+	# TAP F next to her  → pick her up.
+	# HOLD F while carrying → an aim arrow sweeps through the arc.
+	# RELEASE F           → throw her along it.
+	if p1.carrying == null:
+		aiming = false
+		if Input.is_action_just_pressed("p1_action") and p1.try_carry(p2):
 			tutorial.notify("carry")
-	# She can drop out of the carry herself — she is never cargo.
+			aim_deg = AIM_MIN_DEG
+			aim_sweep_dir = 1.0
+	else:
+		if Input.is_action_pressed("p1_action"):
+			aiming = true
+			aim_deg += AIM_SWEEP_SPEED * aim_sweep_dir * delta
+			if aim_deg >= AIM_MAX_DEG:
+				aim_deg = AIM_MAX_DEG
+				aim_sweep_dir = -1.0
+			elif aim_deg <= AIM_MIN_DEG:
+				aim_deg = AIM_MIN_DEG
+				aim_sweep_dir = 1.0
+		elif aiming:
+			aiming = false
+			p1.launch_carried(deg_to_rad(aim_deg))
+			tutorial.notify("launch")
+
+	# She can climb down herself — she is never stuck up there.
 	if Input.is_action_just_pressed("p2_action") and p2.carried_by != null:
-		p1.release_carry(false)
+		aiming = false
+		p1.drop_carried()
+
+	_update_arc()
+
+
+func _build_arc_dots() -> void:
+	for i in ARC_DOTS:
+		var d := MeshInstance3D.new()
+		var sm := SphereMesh.new()
+		sm.radius = 0.14
+		sm.height = 0.28
+		d.mesh = sm
+		var m := StandardMaterial3D.new()
+		m.albedo_color = Color(1, 0.85, 0.35)
+		m.emission_enabled = true
+		m.emission = Color(1, 0.8, 0.3)
+		m.emission_energy_multiplier = 0.8
+		d.material_override = m
+		d.visible = false
+		add_child(d)
+		arc_dots.append(d)
+
+
+## Draws where she will actually go. Same maths the physics uses, so the
+## preview cannot lie to you.
+func _update_arc() -> void:
+	if not aiming or p1.carrying == null:
+		for d in arc_dots:
+			d.visible = false
+		return
+
+	var a := deg_to_rad(aim_deg)
+	var v := Vector3(cos(a) * Adventurer.LAUNCH_SPEED * p1.facing,
+		sin(a) * Adventurer.LAUNCH_SPEED, 0)
+	var origin: Vector3 = p1.global_position + Adventurer.CARRY_OFFSET
+
+	for i in ARC_DOTS:
+		var t := 0.07 * float(i + 1)
+		var pos := origin + v * t
+		pos.y -= 0.5 * Adventurer.GRAVITY * t * t
+		var d: MeshInstance3D = arc_dots[i]
+		d.global_position = pos
+		# Fade the tail so the near dots read as "now" and far ones as "maybe".
+		d.visible = pos.y > -12.0
+		d.scale = Vector3.ONE * (1.0 - 0.55 * float(i) / float(ARC_DOTS))
+
+
+## Her bow. She fires a line at a surface and it becomes something he can
+## walk on — which is the whole point: she is the one who opens the way.
+func _fire_bow() -> void:
+	# Fire from just BELOW the ledge she's standing on, so the arrow bites into
+	# the sheer face opposite instead of sailing over it. hit_from_inside stays
+	# off, so the ledge she's standing on doesn't catch her own shot.
+	var from: Vector3 = p2.global_position + Vector3(0, -1.35, 0)
+	var to := from + Vector3(Adventurer.BOW_RANGE * p2.facing, 0, 0)
+	var params := PhysicsRayQueryParameters3D.create(from, to)
+	params.hit_from_inside = false
+	params.exclude = [p1.get_rid(), p2.get_rid()]
+	var hit := get_world_3d().direct_space_state.intersect_ray(params)
+
+	if hit.is_empty():
+		_flash("The arrow flies off into nothing.", "Try firing towards something solid.", State.PLAYING)
+		return
+
+	var land: Vector3 = hit["position"]
+	var span := absf(land.x - from.x)
+	if span < 1.5:
+		_flash("Too close.", "Back up and give the shot some room.", State.PLAYING)
+		return
+
+	var mid_x := (land.x + from.x) * 0.5
+	var deck_y: float = p2.global_position.y - 0.9      # her feet
+	var bridge := _slab(Vector3(mid_x, deck_y - 0.15, 0), Vector3(span, 0.3, 3),
+		Color(0.80, 0.68, 0.42))
+	bridges.append(bridge)
+
+	bridge.scale = Vector3(0.02, 1, 1)
+	var t := create_tween()
+	t.tween_property(bridge, "scale", Vector3.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tutorial.notify("bow")
 
 
 func _handle_conjure(delta: float) -> void:
@@ -446,6 +590,23 @@ func _build_hud() -> void:
 	hud.add_child(lbl_hint)
 
 
+## The gap should teach itself. No tutorial box — just the right sentence
+## at the moment you're standing there wondering.
+func _contextual_hint() -> String:
+	var hx: float = p1.global_position.x
+	var sx: float = p2.global_position.x
+
+	# She's across, he isn't: her line is the only way over.
+	if sx > 59.0 and hx < 45.0:
+		return "SHE: face back towards him and press Right Shift to fire a line across."
+
+	# Both stood at the edge, staring at twelve metres of nothing.
+	if hx > 36.0 and hx < 44.0 and sx > 34.0 and sx < 44.0 and bridges.is_empty():
+		return "Too wide to jump. HE: stand at the edge, press F to lift her, HOLD F to aim, release to throw."
+
+	return "HE: A/D move · W jump · F lift, hold to aim · 1/2/3 feel     ·     SHE: ←/→ move · ↑ jump · RShift bow · 8/9/0 feel"
+
+
 func _mklabel(size: int, align: int) -> Label:
 	var l := Label.new()
 	l.add_theme_font_size_override("font_size", size)
@@ -486,8 +647,10 @@ func _update_hud() -> void:
 				lbl_hint.text = "Too far apart to conjure — get close to each other."
 			elif tutorial != null and tutorial.active:
 				lbl_hint.text = ""   # one instruction at a time; the tutorial owns the screen
+			elif aiming:
+				lbl_hint.text = "Release F to throw her.        SHE: press ↑ in the air to jump again."
 			else:
-				lbl_hint.text = "HE: A/D move · W jump · F carry+launch · 1/2/3 feel     ·     SHE: ←/→ move · ↑ jump · RShift · 8/9/0 feel"
+				lbl_hint.text = _contextual_hint()
 		State.GATE_QUESTION:
 			lbl_center.text = "THE GATE ASKS"
 			lbl_sub.text = str(question["text"])

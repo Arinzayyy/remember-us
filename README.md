@@ -76,14 +76,32 @@ What the feelings do:
 
 ---
 
+## The throw, her jump, and her bow
+
+This is the traversal loop, and neither of you can do any of it alone:
+
+1. **HE: tap F** next to her → he picks her up.
+2. **HE: HOLD F** → a line of golden dots shows exactly where she'll fly. The angle sweeps
+   up and down while you hold. **Release F** to throw her along that arc.
+3. **SHE: press ↑ in mid-air** → one extra jump, to stretch or correct the arc.
+   She only gets this *after he throws her* — she can't double-jump on her own.
+4. **SHE: press Right Shift** → she fires a line at the wall opposite. It becomes a bridge
+   **he** walks across.
+
+So he throws her over, and she builds the way back for him. She isn't cargo — she's the
+one who opens the road.
+
+---
+
 ## The level
 
-A straight line with four things in it, in this order:
+A straight line with five things in it, in this order:
 
 1. **Foliage wall** — needs anger
 2. **A pit** — needs sadness
 3. **A heavy block** — needs love
-4. **The memory gate** — both of you reach it, and it asks a question
+4. **A gap far too wide to jump** — needs the throw, her mid-air jump, and her bow
+5. **The memory gate** — both of you reach it, and it asks a question
 
 At the gate, you each pick an answer **in secret** (HE presses `1`–`4`, SHE presses `7`–`0`).
 No cursor is shown, so neither of you can see the other choosing.
@@ -109,8 +127,15 @@ Play it together, then compare notes. The things that actually matter:
 
 **Movement**
 - Does jumping feel good? Floaty? Heavy?
-- **The carry and launch** (`F` near her): does launching her feel powerful and fun,
-  or does she feel like luggage? *This one matters a lot* — she must never feel like cargo.
+
+**The throw — biggest open question**
+- Does the aim sweep move at the right speed? (`AIM_SWEEP_SPEED`, currently 62°/sec)
+- Is throwing her *fun for him* and *fun for her*, or does she feel like luggage?
+  **Ask her directly.** She must never feel like cargo.
+- Is the gap the right width? Flat throws should fall just short, steep ones should drop in.
+  If every angle works it's too easy; if you keep missing it's too wide.
+- Does the mid-air jump feel like a rescue or like a chore?
+- Firing her line back for him — did that land as *her* saving *him*?
 
 **The gate and the mash-off**
 - Did the secret-answer moment create any tension?
@@ -130,8 +155,10 @@ Play it together, then compare notes. The things that actually matter:
 
 Every number worth arguing about sits at the top of two files, clearly marked:
 
-- `scripts/player.gd` → `SPEED`, `JUMP_VELOCITY_P1/P2`, `GRAVITY`, `BOOST_VELOCITY`
-- `scripts/game.gd` → `CONJURE_RANGE`, `CHARGE_TIME`, `MASH_WINDOW`
+- `scripts/player.gd` → `SPEED`, `JUMP_VELOCITY_P1/P2`, `GRAVITY`, `LAUNCH_SPEED`,
+  `AIR_JUMP_FACTOR`, `BOW_RANGE`
+- `scripts/game.gd` → `CONJURE_RANGE`, `CHARGE_TIME`, `MASH_WINDOW`,
+  `AIM_MIN_DEG`, `AIM_MAX_DEG`, `AIM_SWEEP_SPEED`
 
 Change a value, press F5, feel the difference. That loop *is* M1.
 
