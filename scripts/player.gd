@@ -13,13 +13,25 @@ const FRICTION := 50.0
 const AIR_ACCEL := 22.0   ## steering in mid-air — weaker than on the ground
 const AIR_DRAG := 1.5     ## almost none: ground friction in the air would eat a throw whole
 const GRAVITY := 26.0
-const JUMP_VELOCITY_P1 := 10.0      # he
-const JUMP_VELOCITY_P2 := 13.5      # she — the higher jumper
+const JUMP_VELOCITY_P1 := 11.0      # he  (rises 2.33)
+const JUMP_VELOCITY_P2 := 13.5      # she — the higher jumper (rises 3.50)
 const CARRY_OFFSET := Vector3(0, 1.9, 0)
 const LAUNCH_SPEED := 22.0          # the throw: his strength + her jump
 const CARRY_RANGE := 2.6
 const AIR_JUMP_FACTOR := 0.8        # her mid-air correction, as a share of a normal jump
+## HER BOW. It no longer builds anything — that was the bow-bridge, and it made
+## the throw redundant. The bow stayed; only its job changed. She shoots a totem
+## the level already placed, and holds it woken while she channels. This is the
+## range of that shot, and it is a real raycast, so anything in the way blocks it.
 const BOW_RANGE := 26.0
+const SWORD_RANGE := 9.0   ## how far he can bury the sword into a surface
+
+## HOW THE ADVENTURERS ARE DRAWN. Flip this and press F5.
+##   "model"  — low-poly 3D characters. Modern side-scroller look.
+##   "sprite" — flat pixel art standing in the 3D world. HD-2D look.
+## The game was always 2.5D underneath: real physics, real camera, movement
+## pinned to the X/Y plane. This constant only chooses what stands in it.
+const RENDER_MODE := "model"
 # ----------------------------------------------------------------------------
 
 @export var player_index: int = 1     # 1 = he, 2 = she
@@ -33,10 +45,23 @@ var facing: int = 1                   # 1 = right, -1 = left
 ## double-jump on her own. It stays a thing the two of them do, not her solo move.
 var air_jumps_left: int = 0
 
+## His sword. Thrown into a wall it becomes a step; called back, it returns to
+## his hand — and anything standing on it stops being held up.
+var has_sword: bool = true
+
+## SHE IS ROOTED WHILE SHE HOLDS A TOTEM WOKEN. This is the whole reason the
+## totem is a co-op verb and not a switch: the platform is out only while she
+## channels, and channelling means she cannot walk. So she can never cross the
+## thing she is holding up. It exists for him.
+var channelling: bool = false
+
 var _prefix: String
-var _mesh: MeshInstance3D
-var _nub: MeshInstance3D
+var _sprite: Sprite3D
+const CharacterRigScript := preload("res://scripts/character_rig.gd")
+var _rig: Node3D
 var _base_color: Color
+var _frames: Dictionary = {}
+var _walk_clock: float = 0.0
 
 signal emotion_changed(index: int, emotion: int)
 signal air_jumped
@@ -55,30 +80,34 @@ func _build_body() -> void:
 	shape.shape = box
 	add_child(shape)
 
-	_mesh = MeshInstance3D.new()
-	var bm := BoxMesh.new()
-	bm.size = Vector3(0.9, 1.8, 0.9)
-	_mesh.mesh = bm
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = _base_color
-	_mesh.material_override = mat
-	add_child(_mesh)
+	# The collision box above never changes, whichever body goes inside it.
+	# That is the entire reason this swap is cheap.
+	if RENDER_MODE == "model":
+		_rig = CharacterRigScript.new()
+		add_child(_rig)
+		_rig.setup(player_index == 1)
+		return
 
-	# A small nub so you can tell which way a featureless box is facing.
-	_nub = MeshInstance3D.new()
-	var nm := BoxMesh.new()
-	nm.size = Vector3(0.3, 0.3, 0.3)
-	_nub.mesh = nm
-	_nub.position = Vector3(0.5, 0.45, 0)
-	var nmat := StandardMaterial3D.new()
-	nmat.albedo_color = Color(1, 1, 1)
-	_nub.material_override = nmat
-	add_child(_nub)
+	# HD-2D: a flat pixel sprite standing in a real 3D world.
+	var who := "he" if player_index == 1 else "she"
+	for f in ["idle", "walk1", "walk2", "jump"]:
+		_frames[f] = load("res://art/%s_%s.png" % [who, f])
+
+	_sprite = Sprite3D.new()
+	_sprite.texture = _frames["idle"]
+	_sprite.pixel_size = 1.8 / 48.0          # 48px tall art == 1.8 world units
+	_sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	_sprite.shaded = true
+	_sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+	_sprite.position.y = 0.03
+	add_child(_sprite)
 
 
 func _face_nub() -> void:
-	if _nub:
-		_nub.position.x = 0.5 * facing
+	if _sprite:
+		_sprite.flip_h = facing < 0
+	if _rig:
+		_rig.set_facing(facing)
 
 
 func _physics_process(delta: float) -> void:
@@ -87,15 +116,21 @@ func _physics_process(delta: float) -> void:
 	if carried_by != null:
 		global_position = carried_by.global_position + CARRY_OFFSET
 		velocity = Vector3.ZERO
+		_animate(delta)          # she still has to look like a person up there
 		return
 
 	var dir := 0.0
-	if Input.is_action_pressed(_prefix + "left"):
-		dir -= 1.0
-	if Input.is_action_pressed(_prefix + "right"):
-		dir += 1.0
+	if not channelling:
+		if Input.is_action_pressed(_prefix + "left"):
+			dir -= 1.0
+		if Input.is_action_pressed(_prefix + "right"):
+			dir += 1.0
 
-	var grounded := is_on_floor()
+	# is_on_floor() is stale while she's being carried (move_and_slide never runs),
+	# so it still reads TRUE on the first frame after a throw. Requiring a
+	# non-upward velocity means "flying upwards" can never be mistaken for
+	# "standing on the ground" — which would otherwise eat her air jump instantly.
+	var grounded := is_on_floor() and velocity.y <= 0.0
 	if dir != 0.0:
 		facing = int(sign(dir))
 		_face_nub()
@@ -109,7 +144,7 @@ func _physics_process(delta: float) -> void:
 
 	if grounded:
 		air_jumps_left = 0
-		if Input.is_action_just_pressed(_prefix + "jump"):
+		if Input.is_action_just_pressed(_prefix + "jump") and not channelling:
 			velocity.y = JUMP_VELOCITY_P1 if player_index == 1 else JUMP_VELOCITY_P2
 	else:
 		velocity.y -= GRAVITY * delta
@@ -129,7 +164,7 @@ func _physics_process(delta: float) -> void:
 	global_position.z = 0.0
 	velocity.z = 0.0
 
-	_tint()
+	_animate(delta)
 
 
 ## Hold an emotion button to channel it. Release to stop.
@@ -148,17 +183,54 @@ func _read_emotion() -> void:
 		emotion_changed.emit(player_index, e)
 
 
+## What the body is doing right now, in one word. Both renderers read this.
+func _state() -> String:
+	if carried_by != null:
+		return "carried"
+	if carrying != null:
+		return "carry"
+	if channelling:
+		return "carry"          # braced, arms up — reads as drawing the bow
+	if not is_on_floor():
+		return "rise" if velocity.y > 0.0 else "fall"
+	if absf(velocity.x) > 0.4:
+		return "walk"
+	return "idle"
+
+
+func _animate(delta: float) -> void:
+	var emo_amount := 0.0
+	var emo_col := Color(1, 1, 1)
+	if current_emotion != -1:
+		emo_col = Emotions.color(current_emotion)
+		emo_amount = 0.45
+
+	if _rig != null:
+		_rig.pose(_state(), clampf(absf(velocity.x) / SPEED, 0.0, 1.0), delta)
+		_rig.set_emotion_tint(emo_col, emo_amount)
+		return
+
+	_tint()
+
+
+## Pick the frame, and colour it by whatever they're feeling.
 func _tint() -> void:
-	var mat: StandardMaterial3D = _mesh.material_override
+	if _sprite == null:
+		return
+
+	var frame := "idle"
+	if not is_on_floor():
+		frame = "jump"
+	elif absf(velocity.x) > 0.4:
+		_walk_clock += 0.016 * maxf(1.0, absf(velocity.x) / 3.0)
+		frame = "walk1" if fmod(_walk_clock, 0.36) < 0.18 else "walk2"
+	_sprite.texture = _frames[frame]
+
+	# The player sees their OWN feeling. They still have to say it out loud.
 	if current_emotion == -1:
-		mat.albedo_color = _base_color
-		mat.emission_enabled = false
+		_sprite.modulate = Color(1, 1, 1)
 	else:
-		# The player sees their OWN feeling. They still have to say it out loud.
-		mat.albedo_color = _base_color.lerp(Emotions.color(current_emotion), 0.55)
-		mat.emission_enabled = true
-		mat.emission = Emotions.color(current_emotion)
-		mat.emission_energy_multiplier = 0.6
+		_sprite.modulate = Color(1, 1, 1).lerp(Emotions.color(current_emotion), 0.45)
 
 
 func try_carry(other: Adventurer) -> bool:

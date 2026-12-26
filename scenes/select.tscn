@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cr3m3mb3rus02"]
+
+[ext_resource type="Script" path="res://scripts/select.gd" id="1_select"]
+
+[node name="Select" type="CanvasLayer"]
+script = ExtResource("1_select")

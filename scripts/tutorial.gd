@@ -34,13 +34,13 @@ const SHE := "[SHE]"
 #         "near"  — they simply have to stand close together
 var STEPS := [
 	{
-		"say": "You are a couple. You don't remember anything else.\nStart by walking.",
-		"keys": "HE:  A  and  D           SHE:  ←  and  →",
+		"say": "Yall dont remember NOTHING, but they look cute right???\nStart by walking.",
+		"keys": "HE:  {he:left}  and  {he:right}           SHE:  {she:left}  and  {she:right}",
 		"mode": "both",
 	},
 	{
-		"say": "Now jump. She jumps higher than he does.",
-		"keys": "HE:  W           SHE:  ↑",
+		"say": "Now some tutorial rubbish, both of yall jump,\nshe jumps higher because its a cool mechanic",
+		"keys": "HE:  {he:jump}           SHE:  {she:jump}",
 		"mode": "both",
 	},
 	{
@@ -49,33 +49,33 @@ var STEPS := [
 		"mode": "near",
 	},
 	{
-		"say": "Now feel something together. Both of you hold ANGER.\nNeither of you can see what the other picked — so SAY IT OUT LOUD.",
-		"keys": "HE:  hold 1           SHE:  hold 8",
+		"say": "Now get in your feelings together. Both of you hold ANGER.\nNeither of you can see what the other picked — so SAY IT OUT LOUD.",
+		"keys": "HE:  hold {he:anger}           SHE:  hold {she:anger}",
 		"mode": "event",
 	},
 	{
 		"say": "Now get it wrong on purpose.\nOne of you hold ANGER, the other hold SADNESS.",
-		"keys": "HE:  hold 1  or  2           SHE:  hold 8  or  9",
+		"keys": "HE:  hold {he:anger} or {he:sadness}           SHE:  hold {she:anger} or {she:sadness}",
 		"mode": "event",
 	},
 	{
-		"say": "He can pick her up.\nHE: stand right next to her and press F.",
-		"keys": "HE:  F",
+		"say": "He can pick her up because he super strong.\nHE: stand right next to her and press {he:action}.",
+		"keys": "HE:  {he:action}",
 		"mode": "event",
 	},
 	{
-		"say": "Now aim. HOLD F and a line of dots shows exactly where she'll go.\nLet go of F to throw her along it.",
-		"keys": "HE:  hold F, then release",
+		"say": "Now aim. HOLD {he:action} and a line of dots shows exactly where she'll go.\nLet go of {he:action} to throw her along it.",
+		"keys": "HE:  hold {he:action}, then release",
 		"mode": "event",
 	},
 	{
-		"say": "One more. Right after he throws you, you get a second jump in mid-air.\nSHE: get thrown again, and press ↑ while you're flying.",
-		"keys": "HE:  throw her           SHE:  ↑  in the air",
+		"say": "One more. Right after he throws you, you get a second jump in mid-air.\nSHE: get thrown again, and press {she:jump} while you're flying.",
+		"keys": "HE:  throw her           SHE:  {she:jump}  in the air",
 		"mode": "event",
 	},
 	{
-		"say": "Last thing — your bow. Fire it at a wall and the line becomes\nsomething HE can walk across. You're the one who opens the way.",
-		"keys": "SHE:  Right Shift",
+		"say": "Last thing — your bow. Shoot a TOTEM and HOLD it.\nThe platform stays out while you hold. You can't walk on it. He can.",
+		"keys": "SHE:  {she:action}",
 		"mode": "event",
 	},
 ]
@@ -83,8 +83,26 @@ var STEPS := [
 
 func setup(g: Node3D, hud: CanvasLayer) -> void:
 	game = g
+	active = false          # dormant until the opening scene finishes
 	_build_ui(hud)
+	_hide_ui()
+
+
+## The opening dialogue is over. Now teach them.
+func begin() -> void:
+	active = true
+	panel.visible = true
+	lbl_step.visible = true
+	lbl_keys.visible = true
+	lbl_ticks.visible = true
 	_refresh()
+
+
+func _hide_ui() -> void:
+	panel.visible = false
+	lbl_step.visible = false
+	lbl_keys.visible = false
+	lbl_ticks.visible = false
 
 
 func _build_ui(hud: CanvasLayer) -> void:
@@ -171,19 +189,25 @@ func _advance() -> void:
 
 func _finish() -> void:
 	active = false
-	panel.visible = false
-	lbl_step.visible = false
-	lbl_keys.visible = false
-	lbl_ticks.visible = false
+	_hide_ui()
 	finished.emit()
+
+
+## Replace {he:jump} / {she:action} with whatever that player is actually holding.
+func _subst(text: String) -> String:
+	for who in ["he", "she"]:
+		var slot := 0 if who == "he" else 1
+		for what in ["left", "right", "jump", "action", "sword", "anger", "sadness", "love"]:
+			text = text.replace("{%s:%s}" % [who, what], InputSetup.key_hint(slot, what))
+	return text
 
 
 func _refresh() -> void:
 	if not active:
 		return
 	var s: Dictionary = STEPS[step]
-	lbl_step.text = str(s["say"])
-	lbl_keys.text = str(s["keys"])
+	lbl_step.text = _subst(str(s["say"]))
+	lbl_keys.text = _subst(str(s["keys"]))
 
 	# Her own tick, so she can see she did it — not wait to be told.
 	if str(s["mode"]) == "both":

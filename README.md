@@ -12,6 +12,21 @@ That is deliberate. If the core loop isn't fun as boxes, no amount of pixel art 
 
 ---
 
+## Character select
+
+The game opens on **WHO ARE YOU?** — because with only one controller, whoever wants it
+should get to choose their character rather than being forced into HE.
+
+Each device picks a side with **its own left/right**, then locks in with **its own action
+button**. Keyboard: `A`/`D` then `F`, or arrows then `Right Shift`. Pad: stick or d-pad then `A`.
+Once both HE and SHE are claimed, the game starts.
+
+A controller can be either character. So can either half of the keyboard. Every on-screen
+prompt — including the whole tutorial — then names **the buttons that player is actually
+holding**, so a pad player is never told to press "A and D".
+
+---
+
 ## Setup (5 minutes)
 
 1. **Install Godot 4** — free, ~100MB, from [godotengine.org](https://godotengine.org/download).
@@ -42,19 +57,23 @@ Press **Tab** (or Start on a gamepad) to skip it.
 
 ## Controls
 
-Two people, one keyboard. **Or** plug in two gamepads and they just work.
+Whoever claimed HE uses the left column, whoever claimed SHE the right — the character
+select decides which device that is, so a controller can be either one.
 
-|  | HE (blue) | SHE (pink) |
-|---|---|---|
-| Move | `A` / `D` | `←` / `→` |
-| Jump | `W` | `↑` |
-| Action | `F` | `Right Shift` |
-| Feel ANGER | `1` | `8` |
-| Feel SADNESS | `2` | `9` |
-| Feel LOVE | `3` | `0` |
+| | Keyboard (WASD half) | Keyboard (arrows half) | Gamepad |
+|---|---|---|---|
+| Move | `A` / `D` | `←` / `→` | left stick only |
+| Jump | `W` | `↑` | `A` |
+| Action (lift/throw, or bow) | `F` | `Right Shift` | `X` |
+| Sword | `G` or `Space` | `/` | `Y` |
+| ANGER / SADNESS / LOVE | `1` `2` `3` | `8` `9` `0` | d-pad ← ↓ → |
+| Gate answers 1–4 | `1`–`4` | `7`–`0` | d-pad ← ↓ → ↑ |
 
-**Gamepad:** left stick to move, `A` to jump, `X` for action, **D-pad** for feelings
-(left = anger, down = sadness, right = love). Controller 1 is HE, controller 2 is SHE.
+`Start` (or Tab) skips the tutorial · `Back`/`Select` (or R) restarts · Esc quits.
+
+The bottom-left of the screen always shows who is driving whom, e.g.
+`HE = Pad 0 — PS5 Controller · SHE = Keyboard (arrows)`. If a controller does nothing,
+check that line first — if it isn't named there, Windows isn't exposing it as a gamepad.
 
 ---
 
@@ -93,15 +112,28 @@ one who opens the road.
 
 ---
 
+## His sword
+
+Press `G` (or Space) facing a wall and he **buries the sword in it** — it becomes a step.
+Press `G` again and it **comes back to his hand**, Thor-style, and the step vanishes.
+Yes, that means you can call it back while she's standing on it. This is allowed.
+
+Why it exists: **she jumps higher than he does.** The shelf at the end of the level is
+sized so she clears it from flat ground and he simply can't. The sword is how he keeps up
+with her — not how he carries her.
+
+---
+
 ## The level
 
-A straight line with five things in it, in this order:
+A straight line with six things in it, in this order:
 
 1. **Foliage wall** — needs anger
 2. **A pit** — needs sadness
 3. **A heavy block** — needs love
 4. **A gap far too wide to jump** — needs the throw, her mid-air jump, and her bow
 5. **The memory gate** — both of you reach it, and it asks a question
+6. **A high shelf** — she jumps it; he plants the sword in its face and climbs
 
 At the gate, you each pick an answer **in secret** (HE presses `1`–`4`, SHE presses `7`–`0`).
 No cursor is shown, so neither of you can see the other choosing.
@@ -141,6 +173,13 @@ Play it together, then compare notes. The things that actually matter:
 - Did the secret-answer moment create any tension?
 - Was the mash-off funny? Did losing it sting in a good way or a bad way?
 - Five seconds — too long, too short?
+
+**The sword**
+- Does planting it feel satisfying, or fussy? (You have to be facing the wall and close enough.)
+- Is the step in a useful place, or does it land somewhere awkward?
+- Did calling it back mid-use produce a laugh or an argument? Be honest about which.
+- Should he be able to plant it in mid-air (jump + throw) for a higher step? Right now it
+  goes in at whatever height he's at, so jumping while throwing already works — try it.
 
 **The tutorial (ask her, not yourself)**
 - Was any step confusing? Which one?

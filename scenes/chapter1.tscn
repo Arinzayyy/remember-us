@@ -1,0 +1,3263 @@
+[gd_scene load_steps=135 format=3]
+
+[ext_resource type="Script" path="res://scripts/chapter1_play.gd" id="1_vfxu3"]
+[ext_resource type="Shader" path="res://art/kits/night_sky.gdshader" id="2_t48mj"]
+[ext_resource type="PackedScene" path="res://art/kits/nature/glTF/Rock_Medium_1.gltf" id="3_a5map"]
+[ext_resource type="Texture2D" path="res://art/kits/nature/glTF/Rocks_Diffuse.png" id="4_nknyg"]
+[ext_resource type="PackedScene" path="res://art/kits/nature/glTF/Rock_Medium_2.gltf" id="5_sh4gm"]
+[ext_resource type="PackedScene" path="res://art/kits/nature/glTF/Rock_Medium_3.gltf" id="6_ob7jr"]
+[ext_resource type="PackedScene" path="res://art/kits/nature/glTF/Grass_Common_Short.gltf" id="7_kgey0"]
+[ext_resource type="Shader" path="res://art/kits/band_tint.gdshader" id="8_u3x3u"]
+[ext_resource type="Texture2D" path="res://art/kits/nature/glTF/Grass.png" id="9_tnnon"]
+[ext_resource type="PackedScene" path="res://art/kits/nature/glTF/Grass_Wispy_Tall.gltf" id="10_gddqn"]
+[ext_resource type="PackedScene" path="res://art/kits/nature/glTF/Grass_Common_Tall.gltf" id="11_sne3y"]
+[ext_resource type="PackedScene" path="res://art/kits/nature/glTF/RockPath_Round_Wide.gltf" id="12_xishy"]
+[ext_resource type="Texture2D" path="res://art/kits/nature/glTF/PathRocks_Diffuse.png" id="13_tpre0"]
+[ext_resource type="Shader" path="res://art/kits/prison.gdshader" id="14_g00hx"]
+[ext_resource type="PackedScene" path="res://art/kits/nature/glTF/Pine_1.gltf" id="15_lg3pc"]
+[ext_resource type="Texture2D" path="res://art/kits/nature/glTF/Bark_NormalTree.png" id="16_724sl"]
+[ext_resource type="Texture2D" path="res://art/kits/nature/glTF/Leaf_Pine_C.png" id="17_wkf1j"]
+[ext_resource type="PackedScene" path="res://art/kits/nature/glTF/Pine_3.gltf" id="18_evkxe"]
+[ext_resource type="PackedScene" path="res://art/kits/nature/glTF/Pine_4.gltf" id="19_fghnj"]
+[ext_resource type="PackedScene" path="res://art/kits/nature/glTF/CommonTree_1.gltf" id="20_ie5g1"]
+[ext_resource type="Texture2D" path="res://art/kits/nature/glTF/Leaves_NormalTree_C.png" id="21_130gy"]
+[ext_resource type="PackedScene" path="res://art/kits/nature/glTF/CommonTree_2.gltf" id="22_sn3jq"]
+[ext_resource type="PackedScene" path="res://art/kits/nature/glTF/CommonTree_4.gltf" id="23_m1qar"]
+[ext_resource type="PackedScene" path="res://art/kits/nature/glTF/Pine_5.gltf" id="24_1ubbf"]
+[ext_resource type="PackedScene" path="res://art/kits/nature/glTF/CommonTree_5.gltf" id="25_mq5f0"]
+[ext_resource type="PackedScene" path="res://art/kits/nature/glTF/TwistedTree_1.gltf" id="26_6afbq"]
+[ext_resource type="Texture2D" path="res://art/kits/nature/glTF/Bark_TwistedTree.png" id="27_n68lh"]
+[ext_resource type="Texture2D" path="res://art/kits/nature/glTF/Leaves_TwistedTree_C.png" id="28_afk1c"]
+[ext_resource type="PackedScene" path="res://art/kits/nature/glTF/CommonTree_3.gltf" id="29_hmw2g"]
+[ext_resource type="PackedScene" path="res://art/kits/nature/glTF/TwistedTree_3.gltf" id="30_x5wnb"]
+[ext_resource type="PackedScene" path="res://art/kits/nature/glTF/DeadTree_1.gltf" id="31_s3muh"]
+[ext_resource type="Texture2D" path="res://art/kits/nature/glTF/Bark_DeadTree.png" id="32_ycjkj"]
+[ext_resource type="PackedScene" path="res://art/kits/nature/glTF/Pine_2.gltf" id="33_cvd6n"]
+[ext_resource type="PackedScene" path="res://art/kits/nature/glTF/DeadTree_3.gltf" id="34_nrgnr"]
+[ext_resource type="PackedScene" path="res://art/kits/nature/glTF/TwistedTree_2.gltf" id="35_5tm43"]
+[ext_resource type="PackedScene" path="res://art/kits/nature/glTF/Bush_Common.gltf" id="36_sgapm"]
+[ext_resource type="PackedScene" path="res://art/kits/nature/glTF/Plant_1_Big.gltf" id="37_gliup"]
+[ext_resource type="Texture2D" path="res://art/kits/nature/glTF/Leaves.png" id="38_vab06"]
+[ext_resource type="PackedScene" path="res://art/kits/nature/glTF/Fern_1.gltf" id="39_boafl"]
+[ext_resource type="PackedScene" path="res://art/kits/nature/glTF/Plant_7_Big.gltf" id="40_nmh0t"]
+[ext_resource type="PackedScene" path="res://art/kits/nature/glTF/Pebble_Square_2.gltf" id="41_58aeg"]
+[ext_resource type="PackedScene" path="res://art/kits/nature/glTF/Pebble_Round_1.gltf" id="42_8kcsk"]
+[ext_resource type="PackedScene" path="res://art/kits/nature/glTF/Pebble_Square_4.gltf" id="43_ot2jw"]
+[ext_resource type="PackedScene" path="res://art/kits/nature/glTF/Pebble_Round_3.gltf" id="44_2lnut"]
+[ext_resource type="PackedScene" path="res://art/kits/survival/Tent.glb" id="45_8dj4x"]
+[ext_resource type="PackedScene" path="res://art/kits/props/Crate_Wooden.gltf" id="46_1spfo"]
+[ext_resource type="Shader" path="res://art/kits/prop_tone.gdshader" id="47_4brlf"]
+[ext_resource type="Texture2D" path="res://art/kits/props/T_Trim_Furniture_BaseColor.png" id="48_re3n1"]
+[ext_resource type="Texture2D" path="res://art/kits/props/T_Trim_Metal_BaseColor.png" id="49_a78cx"]
+[ext_resource type="Script" path="res://scripts/campfire.gd" id="50_6imji"]
+[ext_resource type="PackedScene" path="res://art/kits/survival/Bonfire.glb" id="51_7do31"]
+[ext_resource type="PackedScene" path="res://art/kits/survival/Wood Log.glb" id="52_otqge"]
+[ext_resource type="PackedScene" path="res://art/kits/survival/Pot.glb" id="53_onpl2"]
+[ext_resource type="PackedScene" path="res://art/kits/props/Mug.gltf" id="54_nxnpf"]
+[ext_resource type="PackedScene" path="res://art/kits/props/Rope_1.gltf" id="55_hg41m"]
+[ext_resource type="PackedScene" path="res://art/kits/props/Bucket_Wooden_1.gltf" id="56_wwiy6"]
+[ext_resource type="PackedScene" path="res://art/kits/nature/glTF/DeadTree_2.gltf" id="57_535py"]
+[ext_resource type="PackedScene" path="res://art/kits/survival/Backpack.glb" id="58_nfhwr"]
+[ext_resource type="PackedScene" path="res://art/kits/props/Barrel.gltf" id="59_ubpsj"]
+[ext_resource type="PackedScene" path="res://art/kits/village/Prop_Wagon.gltf" id="60_65wir"]
+[ext_resource type="Texture2D" path="res://art/kits/village/T_WoodTrim_BaseColor.png" id="61_fkqi1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rdi67"]
+shader = ExtResource("2_t48mj")
+shader_parameter/zenith = Color(0.038, 0.056, 0.13, 1)
+shader_parameter/horizon = Color(0.12, 0.163, 0.262, 1)
+shader_parameter/ground = Color(0.04, 0.05, 0.075, 1)
+shader_parameter/star_scale = 330.0
+shader_parameter/star_amount = 0.3
+shader_parameter/star_size = 0.115
+shader_parameter/star_bright = 5.8
+shader_parameter/star_color = Color(0.92, 0.95, 1, 1)
+shader_parameter/twinkle = 0.45
+shader_parameter/moon_dir = Vector3(0.4, 0.46, -0.79)
+shader_parameter/moon_size = 0.9975
+shader_parameter/moon_color = Color(1, 0.98, 0.92, 1)
+shader_parameter/moon_glow = 0.3
+
+[sub_resource type="Sky" id="Sky_quipq"]
+sky_material = SubResource("ShaderMaterial_rdi67")
+radiance_size = 2
+
+[sub_resource type="Environment" id="Environment_famkp"]
+background_mode = 2
+sky = SubResource("Sky_quipq")
+ambient_light_source = 3
+ambient_light_energy = 4.85
+reflected_light_source = 2
+tonemap_mode = 3
+tonemap_exposure = 1.35
+tonemap_white = 2.4
+ssao_enabled = true
+ssao_radius = 1.1
+ssao_intensity = 1.1
+glow_enabled = true
+glow_intensity = 0.85
+glow_bloom = 0.22
+glow_hdr_threshold = 0.75
+fog_enabled = true
+fog_light_color = Color(0.202, 0.26, 0.382, 1)
+fog_density = 0.006
+fog_aerial_perspective = 0.22
+fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_contrast = 1.06
+adjustment_saturation = 1.05
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1p46m"]
+size = Vector3(95, 2, 9)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g8gac"]
+resource_name = "mat_path"
+albedo_color = Color(0.255, 0.21, 0.14, 1)
+roughness = 0.92
+
+[sub_resource type="BoxMesh" id="BoxMesh_gnxci"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yf5ly"]
+size = Vector3(31, 5, 9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_43qdy"]
+size = Vector3(30, 5, 9)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jspv6"]
+resource_name = "mat_grass"
+albedo_color = Color(0.105, 0.175, 0.1, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bvi7d"]
+resource_name = "mat_grass_far"
+albedo_color = Color(0.115, 0.19, 0.11, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gt6a1"]
+resource_name = "mat_rock"
+albedo_color = Color(0.34, 0.34, 0.31, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pyt3d"]
+resource_name = "dark||res://art/kits/nature/glTF/Rocks_Diffuse.png"
+cull_mode = 2
+albedo_color = Color(0.7, 0.7, 0.7, 0.7)
+albedo_texture = ExtResource("4_nknyg")
+roughness = 0.96
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gy4fg"]
+resource_name = "mat_dark"
+albedo_color = Color(0.08, 0.09, 0.1, 1)
+roughness = 0.92
+
+[sub_resource type="SphereMesh" id="SphereMesh_tmb6s"]
+radial_segments = 20
+rings = 10
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s3lmp"]
+resource_name = "flat|mat_leaf_near|res://art/kits/nature/glTF/Grass.png"
+render_priority = 0
+shader = ExtResource("8_u3x3u")
+shader_parameter/tint = Color(0.075, 0.135, 0.08, 1)
+shader_parameter/cut = ExtResource("9_tnnon")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ploag"]
+resource_name = "flat|mat_pathstone|res://art/kits/nature/glTF/PathRocks_Diffuse.png"
+render_priority = 0
+shader = ExtResource("8_u3x3u")
+shader_parameter/tint = Color(0.3, 0.26, 0.19, 1)
+shader_parameter/cut = ExtResource("13_tpre0")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qogy4"]
+resource_name = "mat_hill_far"
+albedo_color = Color(0.6, 0.68, 0.73, 1)
+roughness = 0.92
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vv4kp"]
+resource_name = "mat_prison_dark"
+render_priority = 0
+shader = ExtResource("14_g00hx")
+shader_parameter/tone = Color(0.172, 0.186, 0.244, 1)
+shader_parameter/side_drop = 0.34
+shader_parameter/top_lift = 0.62
+shader_parameter/base_y = -6.0
+shader_parameter/crown_y = 58.0
+shader_parameter/gradient = 0.42
+shader_parameter/crown_tint = Color(0.62, 0.68, 0.86, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fr5nl"]
+resource_name = "mat_prison"
+render_priority = 0
+shader = ExtResource("14_g00hx")
+shader_parameter/tone = Color(0.262, 0.282, 0.356, 1)
+shader_parameter/side_drop = 0.34
+shader_parameter/top_lift = 0.62
+shader_parameter/base_y = -6.0
+shader_parameter/crown_y = 58.0
+shader_parameter/gradient = 0.42
+shader_parameter/crown_tint = Color(0.62, 0.68, 0.86, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_plco4"]
+resource_name = "mat_prison_deep"
+render_priority = 0
+shader = ExtResource("14_g00hx")
+shader_parameter/tone = Color(0.07, 0.078, 0.108, 1)
+shader_parameter/side_drop = 0.34
+shader_parameter/top_lift = 0.62
+shader_parameter/base_y = -6.0
+shader_parameter/crown_y = 58.0
+shader_parameter/gradient = 0.42
+shader_parameter/crown_tint = Color(0.62, 0.68, 0.86, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0h32t"]
+resource_name = "mat_prison_rib"
+render_priority = 0
+shader = ExtResource("14_g00hx")
+shader_parameter/tone = Color(0.33, 0.352, 0.428, 1)
+shader_parameter/side_drop = 0.34
+shader_parameter/top_lift = 0.62
+shader_parameter/base_y = -6.0
+shader_parameter/crown_y = 58.0
+shader_parameter/gradient = 0.42
+shader_parameter/crown_tint = Color(0.62, 0.68, 0.86, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ffy70"]
+resource_name = "mat_seam"
+albedo_color = Color(0.92, 0.84, 0.54, 1)
+roughness = 0.5
+emission_enabled = true
+emission = Color(1, 0.86, 0.48, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_85f3s"]
+resource_name = "mat_seam_dim"
+albedo_color = Color(0.7, 0.6, 0.36, 1)
+roughness = 0.6
+emission_enabled = true
+emission = Color(0.95, 0.78, 0.42, 1)
+emission_energy_multiplier = 0.55
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jn4lo"]
+resource_name = "mat_prison_lid"
+render_priority = 0
+shader = ExtResource("14_g00hx")
+shader_parameter/tone = Color(0.118, 0.128, 0.172, 1)
+shader_parameter/side_drop = 0.34
+shader_parameter/top_lift = 0.62
+shader_parameter/base_y = -6.0
+shader_parameter/crown_y = 58.0
+shader_parameter/gradient = 0.42
+shader_parameter/crown_tint = Color(0.62, 0.68, 0.86, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m1be3"]
+resource_name = "flat|mat_trunk_far|res://art/kits/nature/glTF/Bark_NormalTree.png"
+render_priority = 0
+shader = ExtResource("8_u3x3u")
+shader_parameter/tint = Color(0.24, 0.28, 0.28, 1)
+shader_parameter/cut = ExtResource("16_724sl")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ugbsl"]
+resource_name = "flat|mat_leaf_far|res://art/kits/nature/glTF/Leaf_Pine_C.png"
+render_priority = 0
+shader = ExtResource("8_u3x3u")
+shader_parameter/tint = Color(0.24, 0.34, 0.29, 1)
+shader_parameter/cut = ExtResource("17_wkf1j")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bdbuh"]
+resource_name = "flat|mat_leaf_far|res://art/kits/nature/glTF/Leaves_NormalTree_C.png"
+render_priority = 0
+shader = ExtResource("8_u3x3u")
+shader_parameter/tint = Color(0.24, 0.34, 0.29, 1)
+shader_parameter/cut = ExtResource("21_130gy")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x20oh"]
+resource_name = "flat|mat_trunk_mid|res://art/kits/nature/glTF/Bark_NormalTree.png"
+render_priority = 0
+shader = ExtResource("8_u3x3u")
+shader_parameter/tint = Color(0.17, 0.15, 0.13, 1)
+shader_parameter/cut = ExtResource("16_724sl")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xbm30"]
+resource_name = "flat|mat_leaf_mid|res://art/kits/nature/glTF/Leaves_NormalTree_C.png"
+render_priority = 0
+shader = ExtResource("8_u3x3u")
+shader_parameter/tint = Color(0.17, 0.27, 0.18, 1)
+shader_parameter/cut = ExtResource("21_130gy")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4s2uo"]
+resource_name = "flat|mat_leaf_mid|res://art/kits/nature/glTF/Leaf_Pine_C.png"
+render_priority = 0
+shader = ExtResource("8_u3x3u")
+shader_parameter/tint = Color(0.17, 0.27, 0.18, 1)
+shader_parameter/cut = ExtResource("17_wkf1j")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cvexn"]
+resource_name = "flat|mat_trunk_mid|res://art/kits/nature/glTF/Bark_TwistedTree.png"
+render_priority = 0
+shader = ExtResource("8_u3x3u")
+shader_parameter/tint = Color(0.17, 0.15, 0.13, 1)
+shader_parameter/cut = ExtResource("27_n68lh")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fpbce"]
+resource_name = "flat|mat_leaf_mid|res://art/kits/nature/glTF/Leaves_TwistedTree_C.png"
+render_priority = 0
+shader = ExtResource("8_u3x3u")
+shader_parameter/tint = Color(0.17, 0.27, 0.18, 1)
+shader_parameter/cut = ExtResource("28_afk1c")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hfm03"]
+resource_name = "flat|mat_trunk_mid|res://art/kits/nature/glTF/Bark_DeadTree.png"
+render_priority = 0
+shader = ExtResource("8_u3x3u")
+shader_parameter/tint = Color(0.17, 0.15, 0.13, 1)
+shader_parameter/cut = ExtResource("32_ycjkj")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uhj3l"]
+resource_name = "mat_hill_mid"
+albedo_color = Color(0.19, 0.29, 0.19, 1)
+roughness = 0.92
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sbkbo"]
+resource_name = "flat|mat_trunk_near|res://art/kits/nature/glTF/Bark_NormalTree.png"
+render_priority = 0
+shader = ExtResource("8_u3x3u")
+shader_parameter/tint = Color(0.085, 0.07, 0.055, 1)
+shader_parameter/cut = ExtResource("16_724sl")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o2wov"]
+resource_name = "flat|mat_leaf_near|res://art/kits/nature/glTF/Leaves_NormalTree_C.png"
+render_priority = 0
+shader = ExtResource("8_u3x3u")
+shader_parameter/tint = Color(0.075, 0.135, 0.08, 1)
+shader_parameter/cut = ExtResource("21_130gy")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_davkr"]
+resource_name = "flat|mat_leaf_near|res://art/kits/nature/glTF/Leaf_Pine_C.png"
+render_priority = 0
+shader = ExtResource("8_u3x3u")
+shader_parameter/tint = Color(0.075, 0.135, 0.08, 1)
+shader_parameter/cut = ExtResource("17_wkf1j")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i280b"]
+resource_name = "flat|mat_trunk_near|res://art/kits/nature/glTF/Bark_TwistedTree.png"
+render_priority = 0
+shader = ExtResource("8_u3x3u")
+shader_parameter/tint = Color(0.085, 0.07, 0.055, 1)
+shader_parameter/cut = ExtResource("27_n68lh")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cu1n1"]
+resource_name = "flat|mat_leaf_near|res://art/kits/nature/glTF/Leaves_TwistedTree_C.png"
+render_priority = 0
+shader = ExtResource("8_u3x3u")
+shader_parameter/tint = Color(0.075, 0.135, 0.08, 1)
+shader_parameter/cut = ExtResource("28_afk1c")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m0234"]
+resource_name = "flat|mat_trunk_near|res://art/kits/nature/glTF/Bark_DeadTree.png"
+render_priority = 0
+shader = ExtResource("8_u3x3u")
+shader_parameter/tint = Color(0.085, 0.07, 0.055, 1)
+shader_parameter/cut = ExtResource("32_ycjkj")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lgsfa"]
+resource_name = "flat|mat_leaf_near|res://art/kits/nature/glTF/Leaves.png"
+render_priority = 0
+shader = ExtResource("8_u3x3u")
+shader_parameter/tint = Color(0.075, 0.135, 0.08, 1)
+shader_parameter/cut = ExtResource("38_vab06")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uqg11"]
+resource_name = "dark||res://art/kits/nature/glTF/PathRocks_Diffuse.png"
+cull_mode = 2
+albedo_color = Color(0.7, 0.7, 0.7, 0.7)
+albedo_texture = ExtResource("13_tpre0")
+roughness = 0.96
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h6qom"]
+resource_name = "flame||none"
+albedo_color = Color(0.300002, 0.257021, 0.210259, 1)
+roughness = 0.94
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_joshy"]
+resource_name = "prop||res://art/kits/props/T_Trim_Furniture_BaseColor.png"
+render_priority = 0
+shader = ExtResource("47_4brlf")
+shader_parameter/saturation = 0.4
+shader_parameter/value = 0.8
+shader_parameter/wash = Color(0.86, 0.85, 0.8, 1)
+shader_parameter/tex = ExtResource("48_re3n1")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4ixsy"]
+resource_name = "prop||res://art/kits/props/T_Trim_Metal_BaseColor.png"
+render_priority = 0
+shader = ExtResource("47_4brlf")
+shader_parameter/saturation = 0.4
+shader_parameter/value = 0.8
+shader_parameter/wash = Color(0.86, 0.85, 0.8, 1)
+shader_parameter/tex = ExtResource("49_a78cx")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_275fg"]
+resource_name = "Fire"
+albedo_color = Color(0.657258, 0.349422, 0.131904, 1)
+metallic = 0.4
+roughness = 0.415087
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s1oe3"]
+size = Vector3(1.7, 1.9, 1.7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kls8v"]
+resource_name = "mat_well_stone"
+albedo_color = Color(0.3, 0.285, 0.255, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_m3cxq"]
+height = 1.0
+radial_segments = 12
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="TorusMesh" id="TorusMesh_um7vf"]
+inner_radius = 0.66
+outer_radius = 0.79
+rings = 12
+ring_segments = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vdn55"]
+resource_name = "mat_well_throat"
+cull_mode = 1
+albedo_color = Color(0.055, 0.052, 0.048, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_f346a"]
+height = 1.0
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fpveh"]
+resource_name = "mat_well_water"
+albedo_color = Color(0.1, 0.17, 0.24, 1)
+metallic = 0.65
+roughness = 0.08
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1e1yo"]
+size = Vector3(3.8, 3.9, 6)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p20yr"]
+resource_name = "prop||res://art/kits/nature/glTF/PathRocks_Diffuse.png"
+render_priority = 0
+shader = ExtResource("47_4brlf")
+shader_parameter/saturation = 0.4
+shader_parameter/value = 0.8
+shader_parameter/wash = Color(0.86, 0.85, 0.8, 1)
+shader_parameter/tex = ExtResource("13_tpre0")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_by57y"]
+resource_name = "mat_leather"
+albedo_color = Color(0.36, 0.24, 0.15, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lnxs0"]
+resource_name = "mat_pathstone"
+albedo_color = Color(0.3, 0.26, 0.19, 1)
+roughness = 0.92
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_omx4w"]
+size = Vector3(1.8, 5.2, 5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ujkhw"]
+resource_name = "flat|mat_foliage|res://art/kits/nature/glTF/Leaves.png"
+render_priority = 0
+shader = ExtResource("8_u3x3u")
+shader_parameter/tint = Color(0.13, 0.28, 0.14, 1)
+shader_parameter/cut = ExtResource("38_vab06")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h17gl"]
+resource_name = "flat|mat_foliage|res://art/kits/nature/glTF/Leaves_TwistedTree_C.png"
+render_priority = 0
+shader = ExtResource("8_u3x3u")
+shader_parameter/tint = Color(0.13, 0.28, 0.14, 1)
+shader_parameter/cut = ExtResource("28_afk1c")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qfb4y"]
+resource_name = "dark||res://art/kits/nature/glTF/Bark_DeadTree.png"
+cull_mode = 2
+albedo_color = Color(0.7, 0.7, 0.7, 0.7)
+albedo_texture = ExtResource("32_ycjkj")
+roughness = 0.96
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xd17m"]
+resource_name = "mat_chalk"
+albedo_color = Color(0.88, 0.85, 0.74, 1)
+roughness = 0.9
+emission_enabled = true
+emission = Color(0.95, 0.9, 0.76, 1)
+emission_energy_multiplier = 0.55
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r5rth"]
+size = Vector3(4.6, 4.1, 5.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4id5h"]
+resource_name = "mat_bedroll_a"
+albedo_color = Color(0.3, 0.23, 0.18, 1)
+roughness = 0.92
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_g6vs1"]
+radial_segments = 14
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_srxlp"]
+resource_name = "mat_bedroll_b"
+albedo_color = Color(0.22, 0.25, 0.24, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h3d1p"]
+resource_name = "mat_smoke"
+albedo_color = Color(0.86, 0.86, 0.84, 1)
+roughness = 0.92
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h3grx"]
+resource_name = "solid||res://art/kits/nature/glTF/Leaves_TwistedTree_C.png"
+render_priority = 0
+shader = ExtResource("8_u3x3u")
+shader_parameter/tint = Color(0.05, 0.08, 0.07, 1)
+shader_parameter/cut = ExtResource("28_afk1c")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aova1"]
+resource_name = "solid||res://art/kits/nature/glTF/Grass.png"
+render_priority = 0
+shader = ExtResource("8_u3x3u")
+shader_parameter/tint = Color(0.05, 0.08, 0.07, 1)
+shader_parameter/cut = ExtResource("9_tnnon")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ymxpt"]
+resource_name = "solid||res://art/kits/nature/glTF/Leaves.png"
+render_priority = 0
+shader = ExtResource("8_u3x3u")
+shader_parameter/tint = Color(0.05, 0.08, 0.07, 1)
+shader_parameter/cut = ExtResource("38_vab06")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ilgco"]
+resource_name = "mat_verge_dark"
+albedo_color = Color(0.07, 0.12, 0.08, 1)
+roughness = 0.92
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_scncl"]
+resource_name = "solid||res://art/kits/village/T_WoodTrim_BaseColor.png"
+render_priority = 0
+shader = ExtResource("8_u3x3u")
+shader_parameter/tint = Color(0.05, 0.08, 0.07, 1)
+shader_parameter/cut = ExtResource("61_fkqi1")
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_a8tkk"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 24.0
+dof_blur_far_transition = 26.0
+dof_blur_amount = 0.07
+
+[node name="Chapter1" type="Node3D"]
+script = ExtResource("1_vfxu3")
+
+[node name="Atmosphere" type="Node3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Atmosphere"]
+environment = SubResource("Environment_famkp")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="Atmosphere"]
+transform = Transform3D(-0.882948, 0.213136, -0.418302, 0, 0.891007, 0.45399, 0.469472, 0.40085, -0.786712, 0, 0, 0)
+light_color = Color(0.6, 0.72, 1, 1)
+light_energy = 2.65
+shadow_enabled = true
+shadow_blur = 1.6
+directional_shadow_max_distance = 110.0
+
+[node name="MoonPoolBoots" type="OmniLight3D" parent="Atmosphere"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 11, 3)
+light_color = Color(0.56, 0.68, 1, 1)
+light_energy = 1.45
+omni_range = 22.0
+omni_attenuation = 1.1
+
+[node name="MoonPoolTally" type="OmniLight3D" parent="Atmosphere"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 11, 3)
+light_color = Color(0.56, 0.68, 1, 1)
+light_energy = 1.45
+omni_range = 22.0
+omni_attenuation = 1.1
+
+[node name="MoonPoolBeds" type="OmniLight3D" parent="Atmosphere"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 11, 3)
+light_color = Color(0.56, 0.68, 1, 1)
+light_energy = 1.45
+omni_range = 22.0
+omni_attenuation = 1.1
+
+[node name="MoonPoolGate" type="OmniLight3D" parent="Atmosphere"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 126, 11, 3)
+light_color = Color(0.56, 0.68, 1, 1)
+light_energy = 1.45
+omni_range = 22.0
+omni_attenuation = 1.1
+
+[node name="FillLight" type="DirectionalLight3D" parent="Atmosphere"]
+transform = Transform3D(0.829038, -0.135281, 0.542582, 0, 0.970296, 0.241922, -0.559193, -0.200562, 0.804412, 0, 0, 0)
+light_color = Color(0.38, 0.5, 0.82, 1)
+light_energy = 0.74
+
+[node name="Terrain" type="Node3D" parent="."]
+
+[node name="PathLow" type="StaticBody3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, -1, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Terrain/PathLow"]
+shape = SubResource("BoxShape3D_1p46m")
+
+[node name="Mesh" type="MeshInstance3D" parent="Terrain/PathLow"]
+transform = Transform3D(95, 0, 0, 0, 2, 0, 0, 0, 9, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_g8gac")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Shelf" type="StaticBody3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.5, 1.5, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Terrain/Shelf"]
+shape = SubResource("BoxShape3D_yf5ly")
+
+[node name="Mesh" type="MeshInstance3D" parent="Terrain/Shelf"]
+transform = Transform3D(31, 0, 0, 0, 5, 0, 0, 0, 9, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_g8gac")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="FarSide" type="StaticBody3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 127, 1.5, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Terrain/FarSide"]
+shape = SubResource("BoxShape3D_43qdy")
+
+[node name="Mesh" type="MeshInstance3D" parent="Terrain/FarSide"]
+transform = Transform3D(30, 0, 0, 0, 5, 0, 0, 0, 9, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_g8gac")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="BankLow" type="MeshInstance3D" parent="Terrain"]
+transform = Transform3D(95, 0, 0, 0, 2, 0, 0, 0, 7, 13.5, -1.2, -7.5)
+material_override = SubResource("StandardMaterial3D_jspv6")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="BankShelf" type="MeshInstance3D" parent="Terrain"]
+transform = Transform3D(31, 0, 0, 0, 5, 0, 0, 0, 7, 76.5, 1.3, -7.5)
+material_override = SubResource("StandardMaterial3D_jspv6")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="BankFar" type="MeshInstance3D" parent="Terrain"]
+transform = Transform3D(30, 0, 0, 0, 5, 0, 0, 0, 7, 127, 1.3, -7.5)
+material_override = SubResource("StandardMaterial3D_jspv6")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="GroundFar" type="MeshInstance3D" parent="Terrain"]
+transform = Transform3D(320, 0, 0, 0, 1.6, 0, 0, 0, 92, 46, -2.4, -46)
+material_override = SubResource("StandardMaterial3D_bvi7d")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="CliffFace" type="MeshInstance3D" parent="Terrain"]
+transform = Transform3D(1.2, 0, 0, 0, 5, 0, 0, 0, 9.4, 60.6, 1.5, 0)
+material_override = SubResource("StandardMaterial3D_gt6a1")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="ChasmWallA" type="MeshInstance3D" parent="Terrain"]
+transform = Transform3D(1.2, 0, 0, 0, 5, 0, 0, 0, 9.4, 91.6, 1.5, 0)
+material_override = SubResource("StandardMaterial3D_gt6a1")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="ChasmWallB" type="MeshInstance3D" parent="Terrain"]
+transform = Transform3D(1.2, 0, 0, 0, 5, 0, 0, 0, 9.4, 112.4, 1.5, 0)
+material_override = SubResource("StandardMaterial3D_gt6a1")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Scree" type="Node3D" parent="Terrain"]
+
+[node name="Scree0" parent="Terrain/Scree" instance=ExtResource("3_a5map")]
+transform = Transform3D(-1.05603, 0, 0.229768, 0, 1.08074, 0, -0.229768, 0, -1.05603, 60.3924, -0.25, 1.19537)
+
+[node name="Rock_Medium_1" parent="Terrain/Scree/Scree0" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_pyt3d")
+
+[node name="Scree1" parent="Terrain/Scree" instance=ExtResource("5_sh4gm")]
+transform = Transform3D(-0.539639, 0, -0.934177, 0, 1.07884, 0, 0.934177, 0, -0.539639, 58.8903, -0.25, 2.10161)
+
+[node name="Rock_Medium_2" parent="Terrain/Scree/Scree1" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_pyt3d")
+
+[node name="Scree2" parent="Terrain/Scree" instance=ExtResource("6_ob7jr")]
+transform = Transform3D(0.143979, 0, -0.837077, 0, 0.849369, 0, 0.837077, 0, 0.143979, 60.5032, -0.25, -0.500083)
+
+[node name="Rock_Medium_3" parent="Terrain/Scree/Scree2" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_pyt3d")
+
+[node name="Scree3" parent="Terrain/Scree" instance=ExtResource("3_a5map")]
+transform = Transform3D(0.0942153, 0, -1.20857, 0, 1.21224, 0, 1.20857, 0, 0.0942153, 59.2311, -0.25, -3.24476)
+
+[node name="Rock_Medium_1" parent="Terrain/Scree/Scree3" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_pyt3d")
+
+[node name="Scree4" parent="Terrain/Scree" instance=ExtResource("5_sh4gm")]
+transform = Transform3D(0.701382, 0, -0.445404, 0, 0.830856, 0, 0.445404, 0, 0.701382, 59.1576, -0.25, -2.07158)
+
+[node name="Rock_Medium_2" parent="Terrain/Scree/Scree4" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_pyt3d")
+
+[node name="Scree5" parent="Terrain/Scree" instance=ExtResource("6_ob7jr")]
+transform = Transform3D(0.958173, 0, -0.63084, 0, 1.14719, 0, 0.63084, 0, 0.958173, 58.8023, -0.25, 0.417545)
+
+[node name="Rock_Medium_3" parent="Terrain/Scree/Scree5" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_pyt3d")
+
+[node name="Scree6" parent="Terrain/Scree" instance=ExtResource("3_a5map")]
+transform = Transform3D(1.19044, 0, 0.414032, 0, 1.26039, 0, -0.414032, 0, 1.19044, 57.9425, -0.25, -1.69242)
+
+[node name="Rock_Medium_1" parent="Terrain/Scree/Scree6" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_pyt3d")
+
+[node name="ChasmDark" type="MeshInstance3D" parent="Terrain"]
+transform = Transform3D(22, 0, 0, 0, 3, 0, 0, 0, 22, 102, -11, -2)
+material_override = SubResource("StandardMaterial3D_gy4fg")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Verge" type="Node3D" parent="Terrain"]
+
+[node name="Mound0" type="MeshInstance3D" parent="Terrain/Verge"]
+transform = Transform3D(5.78673, 0, 0, 0, 1.75175, 0, 0, 0, 4.83886, -14.6851, -0.85527, -3.62458)
+material_override = SubResource("StandardMaterial3D_jspv6")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="Mound1" type="MeshInstance3D" parent="Terrain/Verge"]
+transform = Transform3D(7.26587, 0, 0, 0, 1.39594, 0, 0, 0, 5.11829, -6.26428, -0.857053, -3.74206)
+material_override = SubResource("StandardMaterial3D_jspv6")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="Mound2" type="MeshInstance3D" parent="Terrain/Verge"]
+transform = Transform3D(5.78091, 0, 0, 0, 1.35784, 0, 0, 0, 3.46584, 0.235654, -0.945616, -5.25712)
+material_override = SubResource("StandardMaterial3D_jspv6")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="Mound3" type="MeshInstance3D" parent="Terrain/Verge"]
+transform = Transform3D(9.57966, 0, 0, 0, 1.69576, 0, 0, 0, 5.14409, 7.73626, -0.920469, -4.72534)
+material_override = SubResource("StandardMaterial3D_jspv6")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="Mound4" type="MeshInstance3D" parent="Terrain/Verge"]
+transform = Transform3D(6.55807, 0, 0, 0, 1.30544, 0, 0, 0, 4.12563, 14.7953, -0.852645, -5.02003)
+material_override = SubResource("StandardMaterial3D_jspv6")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="Mound5" type="MeshInstance3D" parent="Terrain/Verge"]
+transform = Transform3D(7.41196, 0, 0, 0, 1.33997, 0, 0, 0, 4.47726, 21.5652, -0.950632, -5.29238)
+material_override = SubResource("StandardMaterial3D_jspv6")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="Mound6" type="MeshInstance3D" parent="Terrain/Verge"]
+transform = Transform3D(9.34491, 0, 0, 0, 1.93805, 0, 0, 0, 3.99698, 31.0297, -0.840076, -4.46446)
+material_override = SubResource("StandardMaterial3D_jspv6")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="Mound7" type="MeshInstance3D" parent="Terrain/Verge"]
+transform = Transform3D(5.25971, 0, 0, 0, 1.15013, 0, 0, 0, 4.1512, 37.792, -0.877221, -5.70601)
+material_override = SubResource("StandardMaterial3D_jspv6")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="Mound8" type="MeshInstance3D" parent="Terrain/Verge"]
+transform = Transform3D(9.52414, 0, 0, 0, 1.11911, 0, 0, 0, 5.4549, 45.2279, -0.980028, -3.56263)
+material_override = SubResource("StandardMaterial3D_jspv6")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="Mound9" type="MeshInstance3D" parent="Terrain/Verge"]
+transform = Transform3D(5.6759, 0, 0, 0, 1.19826, 0, 0, 0, 4.39965, 54.1928, -0.981167, -4.73289)
+material_override = SubResource("StandardMaterial3D_jspv6")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="Mound10" type="MeshInstance3D" parent="Terrain/Verge"]
+transform = Transform3D(5.5215, 0, 0, 0, 1.32438, 0, 0, 0, 5.58418, 61.3358, 3.11567, -5.18335)
+material_override = SubResource("StandardMaterial3D_jspv6")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="Mound11" type="MeshInstance3D" parent="Terrain/Verge"]
+transform = Transform3D(9.36736, 0, 0, 0, 1.54065, 0, 0, 0, 5.17211, 65.8978, 3.00865, -4.01348)
+material_override = SubResource("StandardMaterial3D_jspv6")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="Mound12" type="MeshInstance3D" parent="Terrain/Verge"]
+transform = Transform3D(5.42733, 0, 0, 0, 1.58152, 0, 0, 0, 4.65877, 74.0722, 3.09996, -4.76282)
+material_override = SubResource("StandardMaterial3D_jspv6")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="Mound13" type="MeshInstance3D" parent="Terrain/Verge"]
+transform = Transform3D(6.43242, 0, 0, 0, 1.78775, 0, 0, 0, 5.40431, 80.1192, 3.17459, -4.48009)
+material_override = SubResource("StandardMaterial3D_jspv6")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="TrackCreep" type="Node3D" parent="Terrain"]
+
+[node name="Creep0" parent="Terrain/TrackCreep" instance=ExtResource("7_kgey0")]
+transform = Transform3D(-0.199618, 0, 0.456884, 0, 0.498589, 0, -0.456884, 0, -0.199618, -11.5027, -0.05, -2.12778)
+
+[node name="Grass_Common_Short" parent="Terrain/TrackCreep/Creep0" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Creep1" parent="Terrain/TrackCreep" instance=ExtResource("10_gddqn")]
+transform = Transform3D(-0.0779361, 0, 0.346051, 0, 0.354719, 0, -0.346051, 0, -0.0779361, -8.43624, -0.05, -2.80171)
+
+[node name="Grass_Wispy_Tall" parent="Terrain/TrackCreep/Creep1" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Creep2" parent="Terrain/TrackCreep" instance=ExtResource("11_sne3y")]
+transform = Transform3D(0.381021, 0, -0.220587, 0, 0.440268, 0, 0.220587, 0, 0.381021, -2.14752, -0.05, 1.96478)
+
+[node name="Grass_Common_Tall" parent="Terrain/TrackCreep/Creep2" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Creep3" parent="Terrain/TrackCreep" instance=ExtResource("7_kgey0")]
+transform = Transform3D(-0.203994, 0, -0.411413, 0, 0.45921, 0, 0.411413, 0, -0.203994, 6.16445, -0.05, 0.634504)
+
+[node name="Grass_Common_Short" parent="Terrain/TrackCreep/Creep3" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Creep4" parent="Terrain/TrackCreep" instance=ExtResource("10_gddqn")]
+transform = Transform3D(-0.341075, 0, -0.282546, 0, 0.442905, 0, 0.282546, 0, -0.341075, 11.9167, -0.05, -2.0014)
+
+[node name="Grass_Wispy_Tall" parent="Terrain/TrackCreep/Creep4" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Creep5" parent="Terrain/TrackCreep" instance=ExtResource("11_sne3y")]
+transform = Transform3D(0.472516, 0, 0.238672, 0, 0.529373, 0, -0.238672, 0, 0.472516, 16.7885, -0.05, 0.410008)
+
+[node name="Grass_Common_Tall" parent="Terrain/TrackCreep/Creep5" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Creep6" parent="Terrain/TrackCreep" instance=ExtResource("7_kgey0")]
+transform = Transform3D(0.375529, 0, -0.427745, 0, 0.569199, 0, 0.427745, 0, 0.375529, 23.7979, -0.05, -1.20258)
+
+[node name="Grass_Common_Short" parent="Terrain/TrackCreep/Creep6" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Creep7" parent="Terrain/TrackCreep" instance=ExtResource("10_gddqn")]
+transform = Transform3D(0.277197, 0, 0.397579, 0, 0.484672, 0, -0.397579, 0, 0.277197, 26.5875, -0.05, -2.98265)
+
+[node name="Grass_Wispy_Tall" parent="Terrain/TrackCreep/Creep7" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Creep8" parent="Terrain/TrackCreep" instance=ExtResource("11_sne3y")]
+transform = Transform3D(0.512002, 0, 0.261542, 0, 0.574935, 0, -0.261542, 0, 0.512002, 35.4507, -0.05, -0.97071)
+
+[node name="Grass_Common_Tall" parent="Terrain/TrackCreep/Creep8" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Creep9" parent="Terrain/TrackCreep" instance=ExtResource("7_kgey0")]
+transform = Transform3D(0.110175, 0, -0.489846, 0, 0.502083, 0, 0.489846, 0, 0.110175, 41.8693, -0.05, -3.37621)
+
+[node name="Grass_Common_Short" parent="Terrain/TrackCreep/Creep9" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Creep10" parent="Terrain/TrackCreep" instance=ExtResource("10_gddqn")]
+transform = Transform3D(-0.269908, 0, 0.242223, 0, 0.36266, 0, -0.242223, 0, -0.269908, 45.4276, -0.05, 0.279993)
+
+[node name="Grass_Wispy_Tall" parent="Terrain/TrackCreep/Creep10" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Creep11" parent="Terrain/TrackCreep" instance=ExtResource("11_sne3y")]
+transform = Transform3D(-0.267932, 0, -0.487491, 0, 0.556269, 0, 0.487491, 0, -0.267932, 51.5143, -0.05, -3.07874)
+
+[node name="Grass_Common_Tall" parent="Terrain/TrackCreep/Creep11" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Creep12" parent="Terrain/TrackCreep" instance=ExtResource("7_kgey0")]
+transform = Transform3D(-0.174097, 0, -0.348951, 0, 0.38997, 0, 0.348951, 0, -0.174097, 57.2463, -0.05, 2.52724)
+
+[node name="Grass_Common_Short" parent="Terrain/TrackCreep/Creep12" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Creep13" parent="Terrain/TrackCreep" instance=ExtResource("10_gddqn")]
+transform = Transform3D(0.532391, 0, -0.256377, 0, 0.590906, 0, 0.256377, 0, 0.532391, 64.905, 3.95, 3.3252)
+
+[node name="Grass_Wispy_Tall" parent="Terrain/TrackCreep/Creep13" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Creep14" parent="Terrain/TrackCreep" instance=ExtResource("11_sne3y")]
+transform = Transform3D(-0.506475, 0, 0.309393, 0, 0.593499, 0, -0.309393, 0, -0.506475, 70.8545, 3.95, -3.41375)
+
+[node name="Grass_Common_Tall" parent="Terrain/TrackCreep/Creep14" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Creep15" parent="Terrain/TrackCreep" instance=ExtResource("7_kgey0")]
+transform = Transform3D(0.293112, 0, -0.531928, 0, 0.60734, 0, 0.531928, 0, 0.293112, 75.9437, 3.95, 2.72308)
+
+[node name="Grass_Common_Short" parent="Terrain/TrackCreep/Creep15" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Creep16" parent="Terrain/TrackCreep" instance=ExtResource("10_gddqn")]
+transform = Transform3D(0.353124, 0, 0.0690449, 0, 0.35981, 0, -0.0690449, 0, 0.353124, 84.1206, 3.95, -3.05797)
+
+[node name="Grass_Wispy_Tall" parent="Terrain/TrackCreep/Creep16" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Creep17" parent="Terrain/TrackCreep" instance=ExtResource("11_sne3y")]
+transform = Transform3D(-0.15762, 0, -0.490636, 0, 0.515332, 0, 0.490636, 0, -0.15762, 88.0154, 3.95, -2.05602)
+
+[node name="Grass_Common_Tall" parent="Terrain/TrackCreep/Creep17" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Creep22" parent="Terrain/TrackCreep" instance=ExtResource("10_gddqn")]
+transform = Transform3D(0.56043, 0, 0.186082, 0, 0.590516, 0, -0.186082, 0, 0.56043, 117.368, 3.95, 1.67609)
+
+[node name="Grass_Wispy_Tall" parent="Terrain/TrackCreep/Creep22" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Creep23" parent="Terrain/TrackCreep" instance=ExtResource("11_sne3y")]
+transform = Transform3D(0.502462, 0, -0.0788695, 0, 0.508614, 0, 0.0788695, 0, 0.502462, 126.082, 3.95, -1.45843)
+
+[node name="Grass_Common_Tall" parent="Terrain/TrackCreep/Creep23" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Creep24" parent="Terrain/TrackCreep" instance=ExtResource("7_kgey0")]
+transform = Transform3D(-0.259712, 0, 0.272743, 0, 0.376615, 0, -0.272743, 0, -0.259712, 129.744, 3.95, 0.396205)
+
+[node name="Grass_Common_Short" parent="Terrain/TrackCreep/Creep24" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Creep25" parent="Terrain/TrackCreep" instance=ExtResource("10_gddqn")]
+transform = Transform3D(0.0811865, 0, 0.397493, 0, 0.405699, 0, -0.397493, 0, 0.0811865, 137.011, 3.95, 0.577119)
+
+[node name="Grass_Wispy_Tall" parent="Terrain/TrackCreep/Creep25" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="PathStones" type="Node3D" parent="Terrain"]
+
+[node name="Worn0" parent="Terrain/PathStones" instance=ExtResource("12_xishy")]
+transform = Transform3D(0.153127, 0, -0.927222, 0, 0.939781, 0, 0.927222, 0, 0.153127, -6.97763, -0.14, 0.943713)
+
+[node name="RockPath_Round_Wide" parent="Terrain/PathStones/Worn0" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_ploag")
+
+[node name="Worn1" parent="Terrain/PathStones" instance=ExtResource("12_xishy")]
+transform = Transform3D(0.829618, 0, 0.2237, 0, 0.859248, 0, -0.2237, 0, 0.829618, 9.09663, -0.14, -1.77522)
+
+[node name="RockPath_Round_Wide" parent="Terrain/PathStones/Worn1" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_ploag")
+
+[node name="Worn2" parent="Terrain/PathStones" instance=ExtResource("12_xishy")]
+transform = Transform3D(-0.639917, 0, 0.667515, 0, 0.9247, 0, -0.667515, 0, -0.639917, 26.277, -0.14, -2.49081)
+
+[node name="RockPath_Round_Wide" parent="Terrain/PathStones/Worn2" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_ploag")
+
+[node name="Worn3" parent="Terrain/PathStones" instance=ExtResource("12_xishy")]
+transform = Transform3D(0.844929, 0, -0.31035, 0, 0.900123, 0, 0.31035, 0, 0.844929, 45.0246, -0.14, 1.02385)
+
+[node name="RockPath_Round_Wide" parent="Terrain/PathStones/Worn3" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_ploag")
+
+[node name="Worn4" parent="Terrain/PathStones" instance=ExtResource("12_xishy")]
+transform = Transform3D(-0.519944, 0, -0.870042, 0, 1.01356, 0, 0.870042, 0, -0.519944, 66.9142, 3.86, -0.710187)
+
+[node name="RockPath_Round_Wide" parent="Terrain/PathStones/Worn4" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_ploag")
+
+[node name="Worn5" parent="Terrain/PathStones" instance=ExtResource("12_xishy")]
+transform = Transform3D(-0.3769, 0, -0.727947, 0, 0.819732, 0, 0.727947, 0, -0.3769, 87.4175, 3.86, -1.2654)
+
+[node name="RockPath_Round_Wide" parent="Terrain/PathStones/Worn5" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_ploag")
+
+[node name="Worn7" parent="Terrain/PathStones" instance=ExtResource("12_xishy")]
+transform = Transform3D(0.676676, 0, -0.441028, 0, 0.80771, 0, 0.441028, 0, 0.676676, 122.856, 3.86, -0.31922)
+
+[node name="RockPath_Round_Wide" parent="Terrain/PathStones/Worn7" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_ploag")
+
+[node name="FarBand" type="Node3D" parent="."]
+
+[node name="Hill0" type="MeshInstance3D" parent="FarBand"]
+transform = Transform3D(63.9959, 0, 0, 0, 53.408, 0, 0, 0, 34, -45.7664, -8, -91.1885)
+material_override = SubResource("StandardMaterial3D_qogy4")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="Hill1" type="MeshInstance3D" parent="FarBand"]
+transform = Transform3D(71.5282, 0, 0, 0, 50.6863, 0, 0, 0, 34, -15.3603, -8, -80.0125)
+material_override = SubResource("StandardMaterial3D_qogy4")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="Hill2" type="MeshInstance3D" parent="FarBand"]
+transform = Transform3D(92.1664, 0, 0, 0, 55.3148, 0, 0, 0, 34, 9.84704, -8, -80.522)
+material_override = SubResource("StandardMaterial3D_qogy4")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="Hill3" type="MeshInstance3D" parent="FarBand"]
+transform = Transform3D(80.6492, 0, 0, 0, 42.3264, 0, 0, 0, 34, 34.1726, -8, -89.1704)
+material_override = SubResource("StandardMaterial3D_qogy4")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="Hill4" type="MeshInstance3D" parent="FarBand"]
+transform = Transform3D(84.3142, 0, 0, 0, 44.8014, 0, 0, 0, 34, 61.6619, -8, -89.2182)
+material_override = SubResource("StandardMaterial3D_qogy4")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="Hill5" type="MeshInstance3D" parent="FarBand"]
+transform = Transform3D(92.6655, 0, 0, 0, 46.3869, 0, 0, 0, 34, 92.2227, -8, -76.174)
+material_override = SubResource("StandardMaterial3D_qogy4")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="Hill6" type="MeshInstance3D" parent="FarBand"]
+transform = Transform3D(78.0104, 0, 0, 0, 48.8047, 0, 0, 0, 34, 118.527, -8, -79.1093)
+material_override = SubResource("StandardMaterial3D_qogy4")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="Hill7" type="MeshInstance3D" parent="FarBand"]
+transform = Transform3D(77.7182, 0, 0, 0, 48.5339, 0, 0, 0, 34, 144.907, -8, -82.1545)
+material_override = SubResource("StandardMaterial3D_qogy4")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="Hill8" type="MeshInstance3D" parent="FarBand"]
+transform = Transform3D(63.6049, 0, 0, 0, 51.5438, 0, 0, 0, 34, 168.9, -8, -87.7037)
+material_override = SubResource("StandardMaterial3D_qogy4")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="Hill9" type="MeshInstance3D" parent="FarBand"]
+transform = Transform3D(70.5119, 0, 0, 0, 48.422, 0, 0, 0, 34, 192.653, -8, -86.2228)
+material_override = SubResource("StandardMaterial3D_qogy4")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="PRISON" type="Node3D" parent="FarBand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0, -72)
+
+[node name="Plinth" type="Node3D" parent="FarBand/PRISON"]
+
+[node name="Step1" type="MeshInstance3D" parent="FarBand/PRISON/Plinth"]
+transform = Transform3D(48, 0, 0, 0, 6, 0, 0, 0, 30, 0, -3, 0)
+material_override = SubResource("ShaderMaterial_vv4kp")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Step2" type="MeshInstance3D" parent="FarBand/PRISON/Plinth"]
+transform = Transform3D(43, 0, 0, 0, 4.4, 0, 0, 0, 27, 0, 1.4, 0)
+material_override = SubResource("ShaderMaterial_vv4kp")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Step3" type="MeshInstance3D" parent="FarBand/PRISON/Plinth"]
+transform = Transform3D(38, 0, 0, 0, 3.2, 0, 0, 0, 24, 0, 4.6, 0)
+material_override = SubResource("ShaderMaterial_fr5nl")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Body" type="Node3D" parent="FarBand/PRISON"]
+
+[node name="Core1" type="MeshInstance3D" parent="FarBand/PRISON/Body"]
+transform = Transform3D(32, 0, 0, 0, 16, 0, 0, 0, 21, 0, 13, 0)
+material_override = SubResource("ShaderMaterial_fr5nl")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Core2" type="MeshInstance3D" parent="FarBand/PRISON/Body"]
+transform = Transform3D(29, 0, 0, 0, 13, 0, 0, 0, 19, 0, 27, 0)
+material_override = SubResource("ShaderMaterial_fr5nl")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Core3" type="MeshInstance3D" parent="FarBand/PRISON/Body"]
+transform = Transform3D(26, 0, 0, 0, 10, 0, 0, 0, 17, 0, 38, 0)
+material_override = SubResource("ShaderMaterial_fr5nl")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Ribs" type="Node3D" parent="FarBand/PRISON"]
+
+[node name="Rib0" type="MeshInstance3D" parent="FarBand/PRISON/Ribs"]
+transform = Transform3D(1.7, 0, 0, 0, 33, 0, 0, 0, 2.2, -13, 20.5, 10.4)
+material_override = SubResource("ShaderMaterial_fr5nl")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Panel0" type="MeshInstance3D" parent="FarBand/PRISON/Ribs"]
+transform = Transform3D(3.2, 0, 0, 0, 31, 0, 0, 0, 1, -13, 20.5, 9)
+material_override = SubResource("ShaderMaterial_plco4")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Rib1" type="MeshInstance3D" parent="FarBand/PRISON/Ribs"]
+transform = Transform3D(1.7, 0, 0, 0, 34.75, 0, 0, 0, 2.2, -9.75, 21.375, 10.4)
+material_override = SubResource("ShaderMaterial_fr5nl")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Panel1" type="MeshInstance3D" parent="FarBand/PRISON/Ribs"]
+transform = Transform3D(3.2, 0, 0, 0, 32.75, 0, 0, 0, 1, -9.75, 21.375, 9)
+material_override = SubResource("ShaderMaterial_plco4")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Rib2" type="MeshInstance3D" parent="FarBand/PRISON/Ribs"]
+transform = Transform3D(1.7, 0, 0, 0, 36.5, 0, 0, 0, 2.2, -6.5, 22.25, 10.4)
+material_override = SubResource("ShaderMaterial_fr5nl")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Panel2" type="MeshInstance3D" parent="FarBand/PRISON/Ribs"]
+transform = Transform3D(3.2, 0, 0, 0, 34.5, 0, 0, 0, 1, -6.5, 22.25, 9)
+material_override = SubResource("ShaderMaterial_plco4")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Rib3" type="MeshInstance3D" parent="FarBand/PRISON/Ribs"]
+transform = Transform3D(2.9, 0, 0, 0, 38.25, 0, 0, 0, 2.2, -3.25, 23.125, 10.4)
+material_override = SubResource("ShaderMaterial_0h32t")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Panel3" type="MeshInstance3D" parent="FarBand/PRISON/Ribs"]
+transform = Transform3D(4.4, 0, 0, 0, 36.25, 0, 0, 0, 1, -3.25, 23.125, 9)
+material_override = SubResource("ShaderMaterial_plco4")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Rib5" type="MeshInstance3D" parent="FarBand/PRISON/Ribs"]
+transform = Transform3D(2.9, 0, 0, 0, 38.25, 0, 0, 0, 2.2, 3.25, 23.125, 10.4)
+material_override = SubResource("ShaderMaterial_0h32t")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Panel5" type="MeshInstance3D" parent="FarBand/PRISON/Ribs"]
+transform = Transform3D(4.4, 0, 0, 0, 36.25, 0, 0, 0, 1, 3.25, 23.125, 9)
+material_override = SubResource("ShaderMaterial_plco4")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Rib6" type="MeshInstance3D" parent="FarBand/PRISON/Ribs"]
+transform = Transform3D(1.7, 0, 0, 0, 36.5, 0, 0, 0, 2.2, 6.5, 22.25, 10.4)
+material_override = SubResource("ShaderMaterial_fr5nl")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Panel6" type="MeshInstance3D" parent="FarBand/PRISON/Ribs"]
+transform = Transform3D(3.2, 0, 0, 0, 34.5, 0, 0, 0, 1, 6.5, 22.25, 9)
+material_override = SubResource("ShaderMaterial_plco4")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Rib7" type="MeshInstance3D" parent="FarBand/PRISON/Ribs"]
+transform = Transform3D(1.7, 0, 0, 0, 34.75, 0, 0, 0, 2.2, 9.75, 21.375, 10.4)
+material_override = SubResource("ShaderMaterial_fr5nl")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Panel7" type="MeshInstance3D" parent="FarBand/PRISON/Ribs"]
+transform = Transform3D(3.2, 0, 0, 0, 32.75, 0, 0, 0, 1, 9.75, 21.375, 9)
+material_override = SubResource("ShaderMaterial_plco4")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Rib8" type="MeshInstance3D" parent="FarBand/PRISON/Ribs"]
+transform = Transform3D(1.7, 0, 0, 0, 33, 0, 0, 0, 2.2, 13, 20.5, 10.4)
+material_override = SubResource("ShaderMaterial_fr5nl")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Panel8" type="MeshInstance3D" parent="FarBand/PRISON/Ribs"]
+transform = Transform3D(3.2, 0, 0, 0, 31, 0, 0, 0, 1, 13, 20.5, 9)
+material_override = SubResource("ShaderMaterial_plco4")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="TheSeam" type="Node3D" parent="FarBand/PRISON"]
+
+[node name="Slot" type="MeshInstance3D" parent="FarBand/PRISON/TheSeam"]
+transform = Transform3D(2.4, 0, 0, 0, 26, 0, 0, 0, 1.4, 0, 17, 11.3)
+material_override = SubResource("StandardMaterial3D_ffy70")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="SpillL" type="MeshInstance3D" parent="FarBand/PRISON/TheSeam"]
+transform = Transform3D(1.1, 0, 0, 0, 24, 0, 0, 0, 0.9, -2.3, 17, 10.9)
+material_override = SubResource("StandardMaterial3D_85f3s")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="SpillR" type="MeshInstance3D" parent="FarBand/PRISON/TheSeam"]
+transform = Transform3D(1.1, 0, 0, 0, 24, 0, 0, 0, 0.9, 2.3, 17, 10.9)
+material_override = SubResource("StandardMaterial3D_85f3s")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Lintel" type="MeshInstance3D" parent="FarBand/PRISON/TheSeam"]
+transform = Transform3D(7, 0, 0, 0, 2.2, 0, 0, 0, 1.6, 0, 31.5, 10.9)
+material_override = SubResource("ShaderMaterial_0h32t")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Threshold" type="MeshInstance3D" parent="FarBand/PRISON/TheSeam"]
+transform = Transform3D(9, 0, 0, 0, 2, 0, 0, 0, 2.4, 0, 3.4, 11)
+material_override = SubResource("ShaderMaterial_0h32t")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Crown" type="Node3D" parent="FarBand/PRISON"]
+
+[node name="CorniceLow" type="MeshInstance3D" parent="FarBand/PRISON/Crown"]
+transform = Transform3D(34, 0, 0, 0, 2.4, 0, 0, 0, 23, 0, 44.2, 0)
+material_override = SubResource("ShaderMaterial_0h32t")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Cornice" type="MeshInstance3D" parent="FarBand/PRISON/Crown"]
+transform = Transform3D(37, 0, 0, 0, 3.6, 0, 0, 0, 25, 0, 47, 0)
+material_override = SubResource("ShaderMaterial_jn4lo")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="CorniceCap" type="MeshInstance3D" parent="FarBand/PRISON/Crown"]
+transform = Transform3D(33, 0, 0, 0, 2, 0, 0, 0, 22, 0, 49.6, 0)
+material_override = SubResource("ShaderMaterial_0h32t")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Merlon0" type="MeshInstance3D" parent="FarBand/PRISON/Crown"]
+transform = Transform3D(3.4, 0, 0, 0, 7, 0, 0, 0, 17, -13.8, 54.1, 0)
+material_override = SubResource("ShaderMaterial_jn4lo")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Merlon1" type="MeshInstance3D" parent="FarBand/PRISON/Crown"]
+transform = Transform3D(3.4, 0, 0, 0, 3.6, 0, 0, 0, 17, -9.2, 52.4, 0)
+material_override = SubResource("ShaderMaterial_jn4lo")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Merlon2" type="MeshInstance3D" parent="FarBand/PRISON/Crown"]
+transform = Transform3D(3.4, 0, 0, 0, 7, 0, 0, 0, 17, -4.6, 54.1, 0)
+material_override = SubResource("ShaderMaterial_jn4lo")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Merlon3" type="MeshInstance3D" parent="FarBand/PRISON/Crown"]
+transform = Transform3D(3.4, 0, 0, 0, 3.6, 0, 0, 0, 17, 0, 52.4, 0)
+material_override = SubResource("ShaderMaterial_jn4lo")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Merlon4" type="MeshInstance3D" parent="FarBand/PRISON/Crown"]
+transform = Transform3D(3.4, 0, 0, 0, 7, 0, 0, 0, 17, 4.6, 54.1, 0)
+material_override = SubResource("ShaderMaterial_jn4lo")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Merlon5" type="MeshInstance3D" parent="FarBand/PRISON/Crown"]
+transform = Transform3D(3.4, 0, 0, 0, 3.6, 0, 0, 0, 17, 9.2, 52.4, 0)
+material_override = SubResource("ShaderMaterial_jn4lo")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Merlon6" type="MeshInstance3D" parent="FarBand/PRISON/Crown"]
+transform = Transform3D(3.4, 0, 0, 0, 7, 0, 0, 0, 17, 13.8, 54.1, 0)
+material_override = SubResource("ShaderMaterial_jn4lo")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Buttresses" type="Node3D" parent="FarBand/PRISON"]
+
+[node name="ButtressL" type="MeshInstance3D" parent="FarBand/PRISON/Buttresses"]
+transform = Transform3D(6.5, 0, 0, 0, 44, 0, 0, 0, 15, -19.5, 22, 3)
+material_override = SubResource("ShaderMaterial_vv4kp")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="ButtressFootL" type="MeshInstance3D" parent="FarBand/PRISON/Buttresses"]
+transform = Transform3D(9, 0, 0, 0, 14, 0, 0, 0, 18, -21, 6, 4)
+material_override = SubResource("ShaderMaterial_vv4kp")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="ButtressCapL" type="MeshInstance3D" parent="FarBand/PRISON/Buttresses"]
+transform = Transform3D(8, 0, 0, 0, 3, 0, 0, 0, 17, -19.5, 45, 3)
+material_override = SubResource("ShaderMaterial_0h32t")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="ButtressR" type="MeshInstance3D" parent="FarBand/PRISON/Buttresses"]
+transform = Transform3D(6.5, 0, 0, 0, 44, 0, 0, 0, 15, 19.5, 22, 3)
+material_override = SubResource("ShaderMaterial_vv4kp")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="ButtressFootR" type="MeshInstance3D" parent="FarBand/PRISON/Buttresses"]
+transform = Transform3D(9, 0, 0, 0, 14, 0, 0, 0, 18, 21, 6, 4)
+material_override = SubResource("ShaderMaterial_vv4kp")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="ButtressCapR" type="MeshInstance3D" parent="FarBand/PRISON/Buttresses"]
+transform = Transform3D(8, 0, 0, 0, 3, 0, 0, 0, 17, 19.5, 45, 3)
+material_override = SubResource("ShaderMaterial_0h32t")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="FarTreeline" type="Node3D" parent="FarBand"]
+
+[node name="FarTree0" parent="FarBand/FarTreeline" instance=ExtResource("15_lg3pc")]
+transform = Transform3D(0.703041, 0, -1.65765, 0, 1.80058, 0, 1.65765, 0, 0.703041, -58.7347, -2, -68.3169)
+
+[node name="Pine_1" parent="FarBand/FarTreeline/FarTree0" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_m1be3")
+surface_material_override/1 = SubResource("ShaderMaterial_ugbsl")
+
+[node name="FarTree1" parent="FarBand/FarTreeline" instance=ExtResource("18_evkxe")]
+transform = Transform3D(-1.68236, 0, -0.204394, 0, 1.69473, 0, 0.204394, 0, -1.68236, -51.7453, -2, -64.9413)
+
+[node name="Pine_3" parent="FarBand/FarTreeline/FarTree1" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_m1be3")
+surface_material_override/1 = SubResource("ShaderMaterial_ugbsl")
+
+[node name="FarTree2" parent="FarBand/FarTreeline" instance=ExtResource("19_fghnj")]
+transform = Transform3D(-0.828258, 0, -1.75667, 0, 1.94214, 0, 1.75667, 0, -0.828258, -49.3464, -2, -63.7627)
+
+[node name="Pine_4" parent="FarBand/FarTreeline/FarTree2" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_m1be3")
+surface_material_override/1 = SubResource("ShaderMaterial_ugbsl")
+
+[node name="FarTree3" parent="FarBand/FarTreeline" instance=ExtResource("20_ie5g1")]
+transform = Transform3D(-1.74819, 0, 1.10587, 0, 2.0686, 0, -1.10587, 0, -1.74819, -42.2267, -2, -58.2825)
+
+[node name="CommonTree_1" parent="FarBand/FarTreeline/FarTree3" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_m1be3")
+surface_material_override/1 = SubResource("ShaderMaterial_bdbuh")
+
+[node name="FarTree4" parent="FarBand/FarTreeline" instance=ExtResource("22_sn3jq")]
+transform = Transform3D(0.167795, 0, -1.42689, 0, 1.43672, 0, 1.42689, 0, 0.167795, -35.8603, -2, -67.7526)
+
+[node name="CommonTree_2" parent="FarBand/FarTreeline/FarTree4" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_m1be3")
+surface_material_override/1 = SubResource("ShaderMaterial_bdbuh")
+
+[node name="FarTree5" parent="FarBand/FarTreeline" instance=ExtResource("23_m1qar")]
+transform = Transform3D(0.740132, 0, 1.78702, 0, 1.93423, 0, -1.78702, 0, 0.740132, -29.6494, -2, -59.6884)
+
+[node name="CommonTree_4" parent="FarBand/FarTreeline/FarTree5" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_m1be3")
+surface_material_override/1 = SubResource("ShaderMaterial_bdbuh")
+
+[node name="FarTree6" parent="FarBand/FarTreeline" instance=ExtResource("24_1ubbf")]
+transform = Transform3D(-0.617492, 0, -1.85143, 0, 1.95169, 0, 1.85143, 0, -0.617492, -22.0718, -2, -64.6062)
+
+[node name="Pine_5" parent="FarBand/FarTreeline/FarTree6" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_m1be3")
+surface_material_override/1 = SubResource("ShaderMaterial_ugbsl")
+
+[node name="FarTree7" parent="FarBand/FarTreeline" instance=ExtResource("25_mq5f0")]
+transform = Transform3D(1.63164, 0, 0.397771, 0, 1.67943, 0, -0.397771, 0, 1.63164, -12.7906, -2, -58.6903)
+
+[node name="CommonTree_5" parent="FarBand/FarTreeline/FarTree7" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_m1be3")
+surface_material_override/1 = SubResource("ShaderMaterial_bdbuh")
+
+[node name="FarTree8" parent="FarBand/FarTreeline" instance=ExtResource("15_lg3pc")]
+transform = Transform3D(-0.823435, 0, 1.35389, 0, 1.58463, 0, -1.35389, 0, -0.823435, -10.9546, -2, -65.0176)
+
+[node name="Pine_1" parent="FarBand/FarTreeline/FarTree8" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_m1be3")
+surface_material_override/1 = SubResource("ShaderMaterial_ugbsl")
+
+[node name="FarTree9" parent="FarBand/FarTreeline" instance=ExtResource("18_evkxe")]
+transform = Transform3D(0.364555, 0, 1.5787, 0, 1.62024, 0, -1.5787, 0, 0.364555, -3.72375, -2, -63.5374)
+
+[node name="Pine_3" parent="FarBand/FarTreeline/FarTree9" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_m1be3")
+surface_material_override/1 = SubResource("ShaderMaterial_ugbsl")
+
+[node name="FarTree10" parent="FarBand/FarTreeline" instance=ExtResource("19_fghnj")]
+transform = Transform3D(-0.196207, 0, 1.82166, 0, 1.8322, 0, -1.82166, 0, -0.196207, 5.1358, -2, -64.502)
+
+[node name="Pine_4" parent="FarBand/FarTreeline/FarTree10" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_m1be3")
+surface_material_override/1 = SubResource("ShaderMaterial_ugbsl")
+
+[node name="FarTree11" parent="FarBand/FarTreeline" instance=ExtResource("20_ie5g1")]
+transform = Transform3D(0.839436, 0, 1.34866, 0, 1.58857, 0, -1.34866, 0, 0.839436, 8.09263, -2, -57.1963)
+
+[node name="CommonTree_1" parent="FarBand/FarTreeline/FarTree11" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_m1be3")
+surface_material_override/1 = SubResource("ShaderMaterial_bdbuh")
+
+[node name="FarTree12" parent="FarBand/FarTreeline" instance=ExtResource("22_sn3jq")]
+transform = Transform3D(0.664582, 0, 1.73253, 0, 1.85562, 0, -1.73253, 0, 0.664582, 17.0601, -2, -65.1505)
+
+[node name="CommonTree_2" parent="FarBand/FarTreeline/FarTree12" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_m1be3")
+surface_material_override/1 = SubResource("ShaderMaterial_bdbuh")
+
+[node name="FarTree13" parent="FarBand/FarTreeline" instance=ExtResource("23_m1qar")]
+transform = Transform3D(1.75622, 0, -0.251275, 0, 1.77411, 0, 0.251275, 0, 1.75622, 21.2678, -2, -57.4971)
+
+[node name="CommonTree_4" parent="FarBand/FarTreeline/FarTree13" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_m1be3")
+surface_material_override/1 = SubResource("ShaderMaterial_bdbuh")
+
+[node name="FarTree14" parent="FarBand/FarTreeline" instance=ExtResource("24_1ubbf")]
+transform = Transform3D(-0.513745, 0, -1.33601, 0, 1.43138, 0, 1.33601, 0, -0.513745, 30.5291, -2, -61.3992)
+
+[node name="Pine_5" parent="FarBand/FarTreeline/FarTree14" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_m1be3")
+surface_material_override/1 = SubResource("ShaderMaterial_ugbsl")
+
+[node name="FarTree15" parent="FarBand/FarTreeline" instance=ExtResource("25_mq5f0")]
+transform = Transform3D(0.324152, 0, 2.07591, 0, 2.10106, 0, -2.07591, 0, 0.324152, 33.5085, -2, -60.9439)
+
+[node name="CommonTree_5" parent="FarBand/FarTreeline/FarTree15" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_m1be3")
+surface_material_override/1 = SubResource("ShaderMaterial_bdbuh")
+
+[node name="FarTree16" parent="FarBand/FarTreeline" instance=ExtResource("15_lg3pc")]
+transform = Transform3D(1.16243, 0, -1.57865, 0, 1.96045, 0, 1.57865, 0, 1.16243, 67.9944, -2, -68.6437)
+
+[node name="Pine_1" parent="FarBand/FarTreeline/FarTree16" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_m1be3")
+surface_material_override/1 = SubResource("ShaderMaterial_ugbsl")
+
+[node name="FarTree17" parent="FarBand/FarTreeline" instance=ExtResource("18_evkxe")]
+transform = Transform3D(1.42837, 0, 1.24162, 0, 1.89258, 0, -1.24162, 0, 1.42837, 72.091, -2, -63.4382)
+
+[node name="Pine_3" parent="FarBand/FarTreeline/FarTree17" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_m1be3")
+surface_material_override/1 = SubResource("ShaderMaterial_ugbsl")
+
+[node name="FarTree18" parent="FarBand/FarTreeline" instance=ExtResource("19_fghnj")]
+transform = Transform3D(-1.60144, 0, 0.87243, 0, 1.82367, 0, -0.87243, 0, -1.60144, 79.3454, -2, -59.2088)
+
+[node name="Pine_4" parent="FarBand/FarTreeline/FarTree18" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_m1be3")
+surface_material_override/1 = SubResource("ShaderMaterial_ugbsl")
+
+[node name="FarTree19" parent="FarBand/FarTreeline" instance=ExtResource("20_ie5g1")]
+transform = Transform3D(-0.882979, 0, -1.5284, 0, 1.76513, 0, 1.5284, 0, -0.882979, 89.5806, -2, -66.1181)
+
+[node name="CommonTree_1" parent="FarBand/FarTreeline/FarTree19" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_m1be3")
+surface_material_override/1 = SubResource("ShaderMaterial_bdbuh")
+
+[node name="FarTree20" parent="FarBand/FarTreeline" instance=ExtResource("22_sn3jq")]
+transform = Transform3D(-0.651597, 0, 1.54201, 0, 1.67403, 0, -1.54201, 0, -0.651597, 91.4655, -2, -61.2605)
+
+[node name="CommonTree_2" parent="FarBand/FarTreeline/FarTree20" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_m1be3")
+surface_material_override/1 = SubResource("ShaderMaterial_bdbuh")
+
+[node name="FarTree21" parent="FarBand/FarTreeline" instance=ExtResource("23_m1qar")]
+transform = Transform3D(-1.3086, 0, -0.952312, 0, 1.61843, 0, 0.952312, 0, -1.3086, 98.5991, -2, -68.754)
+
+[node name="CommonTree_4" parent="FarBand/FarTreeline/FarTree21" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_m1be3")
+surface_material_override/1 = SubResource("ShaderMaterial_bdbuh")
+
+[node name="FarTree22" parent="FarBand/FarTreeline" instance=ExtResource("24_1ubbf")]
+transform = Transform3D(-0.016378, 0, -1.95094, 0, 1.95101, 0, 1.95094, 0, -0.016378, 105.603, -2, -57.7836)
+
+[node name="Pine_5" parent="FarBand/FarTreeline/FarTree22" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_m1be3")
+surface_material_override/1 = SubResource("ShaderMaterial_ugbsl")
+
+[node name="FarTree23" parent="FarBand/FarTreeline" instance=ExtResource("25_mq5f0")]
+transform = Transform3D(1.5747, 0, 1.43143, 0, 2.12807, 0, -1.43143, 0, 1.5747, 115.262, -2, -66.9541)
+
+[node name="CommonTree_5" parent="FarBand/FarTreeline/FarTree23" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_m1be3")
+surface_material_override/1 = SubResource("ShaderMaterial_bdbuh")
+
+[node name="FarTree24" parent="FarBand/FarTreeline" instance=ExtResource("15_lg3pc")]
+transform = Transform3D(-1.85776, 0, 0.958715, 0, 2.09055, 0, -0.958715, 0, -1.85776, 121.491, -2, -59.9955)
+
+[node name="Pine_1" parent="FarBand/FarTreeline/FarTree24" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_m1be3")
+surface_material_override/1 = SubResource("ShaderMaterial_ugbsl")
+
+[node name="FarTree25" parent="FarBand/FarTreeline" instance=ExtResource("18_evkxe")]
+transform = Transform3D(1.89895, 0, 0.496958, 0, 1.9629, 0, -0.496958, 0, 1.89895, 127.879, -2, -66.4223)
+
+[node name="Pine_3" parent="FarBand/FarTreeline/FarTree25" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_m1be3")
+surface_material_override/1 = SubResource("ShaderMaterial_ugbsl")
+
+[node name="FarTree26" parent="FarBand/FarTreeline" instance=ExtResource("19_fghnj")]
+transform = Transform3D(-0.831615, 0, 1.51618, 0, 1.72927, 0, -1.51618, 0, -0.831615, 133.738, -2, -66.9627)
+
+[node name="Pine_4" parent="FarBand/FarTreeline/FarTree26" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_m1be3")
+surface_material_override/1 = SubResource("ShaderMaterial_ugbsl")
+
+[node name="FarTree27" parent="FarBand/FarTreeline" instance=ExtResource("20_ie5g1")]
+transform = Transform3D(-1.6347, 0, -0.857425, 0, 1.84592, 0, 0.857425, 0, -1.6347, 138.588, -2, -66.3814)
+
+[node name="CommonTree_1" parent="FarBand/FarTreeline/FarTree27" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_m1be3")
+surface_material_override/1 = SubResource("ShaderMaterial_bdbuh")
+
+[node name="FarTree28" parent="FarBand/FarTreeline" instance=ExtResource("22_sn3jq")]
+transform = Transform3D(1.0049, 0, 1.88104, 0, 2.13263, 0, -1.88104, 0, 1.0049, 145.433, -2, -63.1287)
+
+[node name="CommonTree_2" parent="FarBand/FarTreeline/FarTree28" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_m1be3")
+surface_material_override/1 = SubResource("ShaderMaterial_bdbuh")
+
+[node name="FarTree29" parent="FarBand/FarTreeline" instance=ExtResource("23_m1qar")]
+transform = Transform3D(-1.12951, 0, 1.42572, 0, 1.81892, 0, -1.42572, 0, -1.12951, 150.329, -2, -68.4078)
+
+[node name="CommonTree_4" parent="FarBand/FarTreeline/FarTree29" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_m1be3")
+surface_material_override/1 = SubResource("ShaderMaterial_bdbuh")
+
+[node name="MidBand" type="Node3D" parent="."]
+
+[node name="MidTree0" parent="MidBand" instance=ExtResource("22_sn3jq")]
+transform = Transform3D(-1.61187, 0, -0.787896, 0, 1.79413, 0, 0.787896, 0, -1.61187, -35.6003, -3.4, -28.0325)
+
+[node name="CommonTree_2" parent="MidBand/MidTree0" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_x20oh")
+surface_material_override/1 = SubResource("ShaderMaterial_xbm30")
+
+[node name="MidTree1" parent="MidBand" instance=ExtResource("15_lg3pc")]
+transform = Transform3D(-0.951503, 0, -1.34543, 0, 1.64789, 0, 1.34543, 0, -0.951503, -31.3397, -3.4, -38.8642)
+
+[node name="Pine_1" parent="MidBand/MidTree1" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_x20oh")
+surface_material_override/1 = SubResource("ShaderMaterial_4s2uo")
+
+[node name="MidTree2" parent="MidBand" instance=ExtResource("23_m1qar")]
+transform = Transform3D(0.889117, 0, 1.20958, 0, 1.50121, 0, -1.20958, 0, 0.889117, -24.0719, -3.4, -31.1459)
+
+[node name="CommonTree_4" parent="MidBand/MidTree2" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_x20oh")
+surface_material_override/1 = SubResource("ShaderMaterial_xbm30")
+
+[node name="MidTree3" parent="MidBand" instance=ExtResource("18_evkxe")]
+transform = Transform3D(-1.6875, 0, -0.0324827, 0, 1.68781, 0, 0.0324827, 0, -1.6875, -18.4317, -3.4, -37.1266)
+
+[node name="Pine_3" parent="MidBand/MidTree3" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_x20oh")
+surface_material_override/1 = SubResource("ShaderMaterial_4s2uo")
+
+[node name="MidTree4" parent="MidBand" instance=ExtResource("25_mq5f0")]
+transform = Transform3D(1.92744, 0, 1.05662, 0, 2.19806, 0, -1.05662, 0, 1.92744, -13.5089, -3.4, -33.0938)
+
+[node name="CommonTree_5" parent="MidBand/MidTree4" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_x20oh")
+surface_material_override/1 = SubResource("ShaderMaterial_xbm30")
+
+[node name="MidTree5" parent="MidBand" instance=ExtResource("20_ie5g1")]
+transform = Transform3D(1.49303, 0, -0.0696653, 0, 1.49466, 0, 0.0696653, 0, 1.49303, -10.8082, -3.4, -35.6626)
+
+[node name="CommonTree_1" parent="MidBand/MidTree5" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_x20oh")
+surface_material_override/1 = SubResource("ShaderMaterial_xbm30")
+
+[node name="MidTree6" parent="MidBand" instance=ExtResource("19_fghnj")]
+transform = Transform3D(1.62912, 0, 1.31267, 0, 2.09216, 0, -1.31267, 0, 1.62912, -7.28527, -3.4, -33.0007)
+
+[node name="Pine_4" parent="MidBand/MidTree6" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_x20oh")
+surface_material_override/1 = SubResource("ShaderMaterial_4s2uo")
+
+[node name="MidTree7" parent="MidBand" instance=ExtResource("26_6afbq")]
+transform = Transform3D(-1.92736, 0, -0.181689, 0, 1.93591, 0, 0.181689, 0, -1.92736, -1.68515, -3.4, -36.3157)
+
+[node name="TwistedTree_1" parent="MidBand/MidTree7" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_cvexn")
+surface_material_override/1 = SubResource("ShaderMaterial_fpbce")
+
+[node name="MidTree8" parent="MidBand" instance=ExtResource("29_hmw2g")]
+transform = Transform3D(-1.52278, 0, 0.439307, 0, 1.58488, 0, -0.439307, 0, -1.52278, 3.10904, -3.4, -27.9753)
+
+[node name="CommonTree_3" parent="MidBand/MidTree8" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_x20oh")
+surface_material_override/1 = SubResource("ShaderMaterial_xbm30")
+
+[node name="MidTree9" parent="MidBand" instance=ExtResource("24_1ubbf")]
+transform = Transform3D(0.565352, 0, 1.24076, 0, 1.36349, 0, -1.24076, 0, 0.565352, 7.95368, -3.4, -39.0651)
+
+[node name="Pine_5" parent="MidBand/MidTree9" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_x20oh")
+surface_material_override/1 = SubResource("ShaderMaterial_4s2uo")
+
+[node name="MidTree10" parent="MidBand" instance=ExtResource("30_x5wnb")]
+transform = Transform3D(-0.630465, 0, -1.26758, 0, 1.41571, 0, 1.26758, 0, -0.630465, 12.0689, -3.4, -31.6895)
+
+[node name="TwistedTree_3" parent="MidBand/MidTree10" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_cvexn")
+surface_material_override/1 = SubResource("ShaderMaterial_fpbce")
+
+[node name="MidTree11" parent="MidBand" instance=ExtResource("31_s3muh")]
+transform = Transform3D(0.0198765, 0, -1.37321, 0, 1.37335, 0, 1.37321, 0, 0.0198765, 15.1895, -3.4, -36.1783)
+
+[node name="DeadTree_1" parent="MidBand/MidTree11" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_hfm03")
+
+[node name="MidTree12" parent="MidBand" instance=ExtResource("22_sn3jq")]
+transform = Transform3D(1.38233, 0, 0.208706, 0, 1.39799, 0, -0.208706, 0, 1.38233, 20.0804, -3.4, -27.9865)
+
+[node name="CommonTree_2" parent="MidBand/MidTree12" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_x20oh")
+surface_material_override/1 = SubResource("ShaderMaterial_xbm30")
+
+[node name="MidTree13" parent="MidBand" instance=ExtResource("15_lg3pc")]
+transform = Transform3D(1.69263, 0, 1.23333, 0, 2.0943, 0, -1.23333, 0, 1.69263, 27.0793, -3.4, -36.9518)
+
+[node name="Pine_1" parent="MidBand/MidTree13" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_x20oh")
+surface_material_override/1 = SubResource("ShaderMaterial_4s2uo")
+
+[node name="MidTree14" parent="MidBand" instance=ExtResource("23_m1qar")]
+transform = Transform3D(-1.63364, 0, -1.41312, 0, 2.16002, 0, 1.41312, 0, -1.63364, 28.618, -3.4, -27.2546)
+
+[node name="CommonTree_4" parent="MidBand/MidTree14" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_x20oh")
+surface_material_override/1 = SubResource("ShaderMaterial_xbm30")
+
+[node name="MidTree15" parent="MidBand" instance=ExtResource("18_evkxe")]
+transform = Transform3D(0.884304, 0, 0.996653, 0, 1.33241, 0, -0.996653, 0, 0.884304, 34.0134, -3.4, -36.8726)
+
+[node name="Pine_3" parent="MidBand/MidTree15" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_x20oh")
+surface_material_override/1 = SubResource("ShaderMaterial_4s2uo")
+
+[node name="MidTree16" parent="MidBand" instance=ExtResource("25_mq5f0")]
+transform = Transform3D(1.84289, 0, 1.01154, 0, 2.10225, 0, -1.01154, 0, 1.84289, 64.1382, -3.4, -37.0875)
+
+[node name="CommonTree_5" parent="MidBand/MidTree16" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_x20oh")
+surface_material_override/1 = SubResource("ShaderMaterial_xbm30")
+
+[node name="MidTree17" parent="MidBand" instance=ExtResource("20_ie5g1")]
+transform = Transform3D(-0.70365, 0, 1.75544, 0, 1.89121, 0, -1.75544, 0, -0.70365, 65.2431, -3.4, -31.6471)
+
+[node name="CommonTree_1" parent="MidBand/MidTree17" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_x20oh")
+surface_material_override/1 = SubResource("ShaderMaterial_xbm30")
+
+[node name="MidTree18" parent="MidBand" instance=ExtResource("19_fghnj")]
+transform = Transform3D(0.388771, 0, -1.77821, 0, 1.82021, 0, 1.77821, 0, 0.388771, 71.8551, -3.4, -35.3353)
+
+[node name="Pine_4" parent="MidBand/MidTree18" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_x20oh")
+surface_material_override/1 = SubResource("ShaderMaterial_4s2uo")
+
+[node name="MidTree19" parent="MidBand" instance=ExtResource("26_6afbq")]
+transform = Transform3D(-1.32701, 0, 0.897536, 0, 1.60204, 0, -0.897536, 0, -1.32701, 76.8008, -3.4, -30.9774)
+
+[node name="TwistedTree_1" parent="MidBand/MidTree19" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_cvexn")
+surface_material_override/1 = SubResource("ShaderMaterial_fpbce")
+
+[node name="MidTree20" parent="MidBand" instance=ExtResource("29_hmw2g")]
+transform = Transform3D(0.948113, 0, -1.11247, 0, 1.46168, 0, 1.11247, 0, 0.948113, 79.8494, -3.4, -38.761)
+
+[node name="CommonTree_3" parent="MidBand/MidTree20" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_x20oh")
+surface_material_override/1 = SubResource("ShaderMaterial_xbm30")
+
+[node name="MidTree21" parent="MidBand" instance=ExtResource("24_1ubbf")]
+transform = Transform3D(-0.352333, 0, -1.3698, 0, 1.41438, 0, 1.3698, 0, -0.352333, 84.6467, -3.4, -27.0589)
+
+[node name="Pine_5" parent="MidBand/MidTree21" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_x20oh")
+surface_material_override/1 = SubResource("ShaderMaterial_4s2uo")
+
+[node name="MidTree22" parent="MidBand" instance=ExtResource("30_x5wnb")]
+transform = Transform3D(-1.85799, 0, -0.0345641, 0, 1.85831, 0, 0.0345641, 0, -1.85799, 91.9427, -3.4, -40.2607)
+
+[node name="TwistedTree_3" parent="MidBand/MidTree22" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_cvexn")
+surface_material_override/1 = SubResource("ShaderMaterial_fpbce")
+
+[node name="MidTree23" parent="MidBand" instance=ExtResource("31_s3muh")]
+transform = Transform3D(-1.7122, 0, -0.928605, 0, 1.9478, 0, 0.928605, 0, -1.7122, 93.3069, -3.4, -26.908)
+
+[node name="DeadTree_1" parent="MidBand/MidTree23" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_hfm03")
+
+[node name="MidTree24" parent="MidBand" instance=ExtResource("22_sn3jq")]
+transform = Transform3D(1.29847, 0, 0.722393, 0, 1.48589, 0, -0.722393, 0, 1.29847, 100.006, -3.4, -38.3976)
+
+[node name="CommonTree_2" parent="MidBand/MidTree24" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_x20oh")
+surface_material_override/1 = SubResource("ShaderMaterial_xbm30")
+
+[node name="MidTree25" parent="MidBand" instance=ExtResource("15_lg3pc")]
+transform = Transform3D(-0.147333, 0, -2.19215, 0, 2.19709, 0, 2.19215, 0, -0.147333, 101.944, -3.4, -31.82)
+
+[node name="Pine_1" parent="MidBand/MidTree25" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_x20oh")
+surface_material_override/1 = SubResource("ShaderMaterial_4s2uo")
+
+[node name="MidTree26" parent="MidBand" instance=ExtResource("23_m1qar")]
+transform = Transform3D(1.65942, 0, 1.36739, 0, 2.15022, 0, -1.36739, 0, 1.65942, 109.857, -3.4, -40.831)
+
+[node name="CommonTree_4" parent="MidBand/MidTree26" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_x20oh")
+surface_material_override/1 = SubResource("ShaderMaterial_xbm30")
+
+[node name="MidTree27" parent="MidBand" instance=ExtResource("18_evkxe")]
+transform = Transform3D(-1.58555, 0, 1.08995, 0, 1.92405, 0, -1.08995, 0, -1.58555, 114.826, -3.4, -27.97)
+
+[node name="Pine_3" parent="MidBand/MidTree27" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_x20oh")
+surface_material_override/1 = SubResource("ShaderMaterial_4s2uo")
+
+[node name="MidTree28" parent="MidBand" instance=ExtResource("25_mq5f0")]
+transform = Transform3D(0.48175, 0, 1.32226, 0, 1.40728, 0, -1.32226, 0, 0.48175, 116.154, -3.4, -39.879)
+
+[node name="CommonTree_5" parent="MidBand/MidTree28" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_x20oh")
+surface_material_override/1 = SubResource("ShaderMaterial_xbm30")
+
+[node name="MidTree29" parent="MidBand" instance=ExtResource("20_ie5g1")]
+transform = Transform3D(-2.07924, 0, 0.482648, 0, 2.13452, 0, -0.482648, 0, -2.07924, 121.592, -3.4, -29.4287)
+
+[node name="CommonTree_1" parent="MidBand/MidTree29" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_x20oh")
+surface_material_override/1 = SubResource("ShaderMaterial_xbm30")
+
+[node name="MidTree30" parent="MidBand" instance=ExtResource("19_fghnj")]
+transform = Transform3D(1.44156, 0, 0.457938, 0, 1.51254, 0, -0.457938, 0, 1.44156, 127.857, -3.4, -40.6968)
+
+[node name="Pine_4" parent="MidBand/MidTree30" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_x20oh")
+surface_material_override/1 = SubResource("ShaderMaterial_4s2uo")
+
+[node name="MidTree31" parent="MidBand" instance=ExtResource("26_6afbq")]
+transform = Transform3D(1.89365, 0, 0.25367, 0, 1.91056, 0, -0.25367, 0, 1.89365, 129.989, -3.4, -31.9118)
+
+[node name="TwistedTree_1" parent="MidBand/MidTree31" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_cvexn")
+surface_material_override/1 = SubResource("ShaderMaterial_fpbce")
+
+[node name="MidTree32" parent="MidBand" instance=ExtResource("29_hmw2g")]
+transform = Transform3D(-1.11379, 0, -0.89965, 0, 1.43175, 0, 0.89965, 0, -1.11379, 134.554, -3.4, -39.5983)
+
+[node name="CommonTree_3" parent="MidBand/MidTree32" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_x20oh")
+surface_material_override/1 = SubResource("ShaderMaterial_xbm30")
+
+[node name="MidHill0" type="MeshInstance3D" parent="MidBand"]
+transform = Transform3D(57.7751, 0, 0, 0, 19.8791, 0, 0, 0, 21.3448, -25.8516, -5.94994, -47.0366)
+material_override = SubResource("StandardMaterial3D_uhj3l")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="MidHill1" type="MeshInstance3D" parent="MidBand"]
+transform = Transform3D(45.8787, 0, 0, 0, 22.2404, 0, 0, 0, 20.663, -0.473097, -5.07419, -42.0759)
+material_override = SubResource("StandardMaterial3D_uhj3l")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="MidHill2" type="MeshInstance3D" parent="MidBand"]
+transform = Transform3D(44.1024, 0, 0, 0, 17.04, 0, 0, 0, 25.147, 23.7841, -6.32895, -52.8603)
+material_override = SubResource("StandardMaterial3D_uhj3l")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="MidHill3" type="MeshInstance3D" parent="MidBand"]
+transform = Transform3D(38.0029, 0, 0, 0, 17.8075, 0, 0, 0, 28.0401, 44.7807, -5.76553, -42.1204)
+material_override = SubResource("StandardMaterial3D_uhj3l")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="MidHill4" type="MeshInstance3D" parent="MidBand"]
+transform = Transform3D(50.4403, 0, 0, 0, 17.557, 0, 0, 0, 22.8056, 67.0292, -7.7719, -45.6965)
+material_override = SubResource("StandardMaterial3D_uhj3l")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="MidHill5" type="MeshInstance3D" parent="MidBand"]
+transform = Transform3D(56.2729, 0, 0, 0, 16.0734, 0, 0, 0, 20.9127, 99.3161, -5.19562, -50.6462)
+material_override = SubResource("StandardMaterial3D_uhj3l")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="MidHill6" type="MeshInstance3D" parent="MidBand"]
+transform = Transform3D(51.1509, 0, 0, 0, 17.2433, 0, 0, 0, 22.9588, 121.306, -6.12001, -42.414)
+material_override = SubResource("StandardMaterial3D_uhj3l")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="NearBand" type="Node3D" parent="."]
+
+[node name="WoodTree0" parent="NearBand" instance=ExtResource("20_ie5g1")]
+transform = Transform3D(-1.80691, 0, -0.188008, 0, 1.81666, 0, 0.188008, 0, -1.80691, -32.4139, -1.6, -18.2392)
+
+[node name="CommonTree_1" parent="NearBand/WoodTree0" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_sbkbo")
+surface_material_override/1 = SubResource("ShaderMaterial_o2wov")
+
+[node name="WoodTree1" parent="NearBand" instance=ExtResource("33_cvd6n")]
+transform = Transform3D(0.868561, 0, 1.4313, 0, 1.67422, 0, -1.4313, 0, 0.868561, -24.7477, -1.6, -16.7408)
+
+[node name="Pine_2" parent="NearBand/WoodTree1" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_sbkbo")
+surface_material_override/1 = SubResource("ShaderMaterial_davkr")
+
+[node name="WoodTree2" parent="NearBand" instance=ExtResource("26_6afbq")]
+transform = Transform3D(-1.11838, 0, 0.885175, 0, 1.42629, 0, -0.885175, 0, -1.11838, -16.1579, -1.6, -20.0633)
+
+[node name="TwistedTree_1" parent="NearBand/WoodTree2" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_i280b")
+surface_material_override/1 = SubResource("ShaderMaterial_cu1n1")
+
+[node name="WoodTree3" parent="NearBand" instance=ExtResource("23_m1qar")]
+transform = Transform3D(-1.41266, 0, -1.24939, 0, 1.88589, 0, 1.24939, 0, -1.41266, -9.93075, -1.6, -14.1155)
+
+[node name="CommonTree_4" parent="NearBand/WoodTree3" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_sbkbo")
+surface_material_override/1 = SubResource("ShaderMaterial_o2wov")
+
+[node name="WoodTree4" parent="NearBand" instance=ExtResource("19_fghnj")]
+transform = Transform3D(1.83169, 0, 0.477736, 0, 1.89296, 0, -0.477736, 0, 1.83169, -4.29097, -1.6, -19.2784)
+
+[node name="Pine_4" parent="NearBand/WoodTree4" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_sbkbo")
+surface_material_override/1 = SubResource("ShaderMaterial_davkr")
+
+[node name="WoodTree5" parent="NearBand" instance=ExtResource("22_sn3jq")]
+transform = Transform3D(1.29007, 0, -1.01979, 0, 1.64446, 0, 1.01979, 0, 1.29007, -0.647368, -1.6, -17.9193)
+
+[node name="CommonTree_2" parent="NearBand/WoodTree5" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_sbkbo")
+surface_material_override/1 = SubResource("ShaderMaterial_o2wov")
+
+[node name="WoodTree6" parent="NearBand" instance=ExtResource("30_x5wnb")]
+transform = Transform3D(1.2929, 0, 0.479709, 0, 1.37903, 0, -0.479709, 0, 1.2929, 6.37739, -1.6, -18.2442)
+
+[node name="TwistedTree_3" parent="NearBand/WoodTree6" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_i280b")
+surface_material_override/1 = SubResource("ShaderMaterial_cu1n1")
+
+[node name="WoodTree7" parent="NearBand" instance=ExtResource("15_lg3pc")]
+transform = Transform3D(1.13056, 0, 1.15862, 0, 1.61881, 0, -1.15862, 0, 1.13056, 15.8613, -1.6, -17.9569)
+
+[node name="Pine_1" parent="NearBand/WoodTree7" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_sbkbo")
+surface_material_override/1 = SubResource("ShaderMaterial_davkr")
+
+[node name="WoodTree8" parent="NearBand" instance=ExtResource("25_mq5f0")]
+transform = Transform3D(-1.14725, 0, 0.332674, 0, 1.19451, 0, -0.332674, 0, -1.14725, 17.9289, -1.6, -18.8178)
+
+[node name="CommonTree_5" parent="NearBand/WoodTree8" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_sbkbo")
+surface_material_override/1 = SubResource("ShaderMaterial_o2wov")
+
+[node name="WoodTree9" parent="NearBand" instance=ExtResource("34_nrgnr")]
+transform = Transform3D(-0.241004, 0, -1.51202, 0, 1.53111, 0, 1.51202, 0, -0.241004, 26.3445, -1.6, -16.3213)
+
+[node name="DeadTree_3" parent="NearBand/WoodTree9" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_m0234")
+
+[node name="WoodTree10" parent="NearBand" instance=ExtResource("18_evkxe")]
+transform = Transform3D(0.44726, 0, -1.15302, 0, 1.23673, 0, 1.15302, 0, 0.44726, 33.9982, -1.6, -16.7569)
+
+[node name="Pine_3" parent="NearBand/WoodTree10" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_sbkbo")
+surface_material_override/1 = SubResource("ShaderMaterial_davkr")
+
+[node name="WoodTree11" parent="NearBand" instance=ExtResource("29_hmw2g")]
+transform = Transform3D(-0.694212, 0, 1.2, 0, 1.38634, 0, -1.2, 0, -0.694212, 40.055, -1.6, -20.2089)
+
+[node name="CommonTree_3" parent="NearBand/WoodTree11" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_sbkbo")
+surface_material_override/1 = SubResource("ShaderMaterial_o2wov")
+
+[node name="WoodTree12" parent="NearBand" instance=ExtResource("20_ie5g1")]
+transform = Transform3D(1.2956, 0, 0.402864, 0, 1.35679, 0, -0.402864, 0, 1.2956, 63.1316, -1.6, -14.7811)
+
+[node name="CommonTree_1" parent="NearBand/WoodTree12" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_sbkbo")
+surface_material_override/1 = SubResource("ShaderMaterial_o2wov")
+
+[node name="WoodTree13" parent="NearBand" instance=ExtResource("33_cvd6n")]
+transform = Transform3D(0.580982, 0, -1.62098, 0, 1.72195, 0, 1.62098, 0, 0.580982, 67.7973, -1.6, -16.4702)
+
+[node name="Pine_2" parent="NearBand/WoodTree13" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_sbkbo")
+surface_material_override/1 = SubResource("ShaderMaterial_davkr")
+
+[node name="WoodTree14" parent="NearBand" instance=ExtResource("26_6afbq")]
+transform = Transform3D(-0.290265, 0, 1.11724, 0, 1.15433, 0, -1.11724, 0, -0.290265, 73.524, -1.6, -15.3822)
+
+[node name="TwistedTree_1" parent="NearBand/WoodTree14" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_i280b")
+surface_material_override/1 = SubResource("ShaderMaterial_cu1n1")
+
+[node name="WoodTree15" parent="NearBand" instance=ExtResource("23_m1qar")]
+transform = Transform3D(-1.53454, 0, 0.898529, 0, 1.77825, 0, -0.898529, 0, -1.53454, 84.1484, -1.6, -19.3876)
+
+[node name="CommonTree_4" parent="NearBand/WoodTree15" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_sbkbo")
+surface_material_override/1 = SubResource("ShaderMaterial_o2wov")
+
+[node name="WoodTree16" parent="NearBand" instance=ExtResource("19_fghnj")]
+transform = Transform3D(0.404883, 0, 1.80452, 0, 1.84939, 0, -1.80452, 0, 0.404883, 85.551, -1.6, -14.2932)
+
+[node name="Pine_4" parent="NearBand/WoodTree16" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_sbkbo")
+surface_material_override/1 = SubResource("ShaderMaterial_davkr")
+
+[node name="WoodTree17" parent="NearBand" instance=ExtResource("22_sn3jq")]
+transform = Transform3D(0.500548, 0, -1.79857, 0, 1.86693, 0, 1.79857, 0, 0.500548, 91.5336, -1.6, -15.333)
+
+[node name="CommonTree_2" parent="NearBand/WoodTree17" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_sbkbo")
+surface_material_override/1 = SubResource("ShaderMaterial_o2wov")
+
+[node name="WoodTree18" parent="NearBand" instance=ExtResource("30_x5wnb")]
+transform = Transform3D(-0.455007, 0, -1.51233, 0, 1.57929, 0, 1.51233, 0, -0.455007, 98.5667, -1.6, -16.7792)
+
+[node name="TwistedTree_3" parent="NearBand/WoodTree18" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_i280b")
+surface_material_override/1 = SubResource("ShaderMaterial_cu1n1")
+
+[node name="WoodTree19" parent="NearBand" instance=ExtResource("15_lg3pc")]
+transform = Transform3D(-1.338, 0, -0.0653565, 0, 1.33959, 0, 0.0653565, 0, -1.338, 106.878, -1.6, -14.7718)
+
+[node name="Pine_1" parent="NearBand/WoodTree19" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_sbkbo")
+surface_material_override/1 = SubResource("ShaderMaterial_davkr")
+
+[node name="WoodTree20" parent="NearBand" instance=ExtResource("25_mq5f0")]
+transform = Transform3D(-1.57619, 0, -0.614619, 0, 1.69178, 0, 0.614619, 0, -1.57619, 111.608, -1.6, -18.2991)
+
+[node name="CommonTree_5" parent="NearBand/WoodTree20" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_sbkbo")
+surface_material_override/1 = SubResource("ShaderMaterial_o2wov")
+
+[node name="WoodTree21" parent="NearBand" instance=ExtResource("34_nrgnr")]
+transform = Transform3D(-0.317798, 0, -1.11731, 0, 1.16162, 0, 1.11731, 0, -0.317798, 118.866, -1.6, -15.1448)
+
+[node name="DeadTree_3" parent="NearBand/WoodTree21" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_m0234")
+
+[node name="WoodTree22" parent="NearBand" instance=ExtResource("18_evkxe")]
+transform = Transform3D(1.17865, 0, 1.15515, 0, 1.65033, 0, -1.15515, 0, 1.17865, 125.125, -1.6, -15.3657)
+
+[node name="Pine_3" parent="NearBand/WoodTree22" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_sbkbo")
+surface_material_override/1 = SubResource("ShaderMaterial_davkr")
+
+[node name="NearTree0" parent="NearBand" instance=ExtResource("29_hmw2g")]
+transform = Transform3D(0.187228, 0, 1.03317, 0, 1.05, 0, -1.03317, 0, 0.187228, -8, -1.2, -10.3673)
+
+[node name="CommonTree_3" parent="NearBand/NearTree0" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_sbkbo")
+surface_material_override/1 = SubResource("ShaderMaterial_o2wov")
+
+[node name="NearTree1" parent="NearBand" instance=ExtResource("35_5tm43")]
+transform = Transform3D(-0.204681, 0, 0.343665, 0, 0.4, 0, -0.343665, 0, -0.204681, 27, -1.2, -9.11104)
+
+[node name="TwistedTree_2" parent="NearBand/NearTree1" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_i280b")
+surface_material_override/1 = SubResource("ShaderMaterial_cu1n1")
+
+[node name="NearTree2" parent="NearBand" instance=ExtResource("20_ie5g1")]
+transform = Transform3D(-1.11831, 0, 0.43517, 0, 1.2, 0, -0.43517, 0, -1.11831, 40, -1.2, -10.1518)
+
+[node name="CommonTree_1" parent="NearBand/NearTree2" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_sbkbo")
+surface_material_override/1 = SubResource("ShaderMaterial_o2wov")
+
+[node name="NearTree3" parent="NearBand" instance=ExtResource("33_cvd6n")]
+transform = Transform3D(0.0103623, 0, -1.14995, 0, 1.15, 0, 1.14995, 0, 0.0103623, 70, 2.8, -8.6846)
+
+[node name="Pine_2" parent="NearBand/NearTree3" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_sbkbo")
+surface_material_override/1 = SubResource("ShaderMaterial_davkr")
+
+[node name="NearTree4" parent="NearBand" instance=ExtResource("30_x5wnb")]
+transform = Transform3D(-0.359006, 0, -0.0267348, 0, 0.36, 0, 0.0267348, 0, -0.359006, 82, 2.8, -10.1683)
+
+[node name="TwistedTree_3" parent="NearBand/NearTree4" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_i280b")
+surface_material_override/1 = SubResource("ShaderMaterial_cu1n1")
+
+[node name="NearTree7" parent="NearBand" instance=ExtResource("19_fghnj")]
+transform = Transform3D(0.627431, 0, -0.778672, 0, 1, 0, 0.778672, 0, 0.627431, 14, -1.2, -9.52738)
+
+[node name="Pine_4" parent="NearBand/NearTree7" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_sbkbo")
+surface_material_override/1 = SubResource("ShaderMaterial_davkr")
+
+[node name="Under0" parent="NearBand" instance=ExtResource("36_sgapm")]
+transform = Transform3D(-1.3242, 0, 0.713505, 0, 1.50419, 0, -0.713505, 0, -1.3242, -13.8238, -0.95, -7.99184)
+
+[node name="Bush_Common" parent="NearBand/Under0" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_cu1n1")
+
+[node name="Under1" parent="NearBand" instance=ExtResource("37_gliup")]
+transform = Transform3D(-1.33395, 0, 0.303919, 0, 1.36814, 0, -0.303919, 0, -1.33395, -10.2632, -0.95, -11.6099)
+
+[node name="Plant_1_Big" parent="NearBand/Under1" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_lgsfa")
+
+[node name="Under2" parent="NearBand" instance=ExtResource("39_boafl")]
+transform = Transform3D(1.48521, 0, -0.275358, 0, 1.51052, 0, 0.275358, 0, 1.48521, -2.67645, -0.95, -9.48414)
+
+[node name="Fern_1" parent="NearBand/Under2" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_lgsfa")
+
+[node name="Under3" parent="NearBand" instance=ExtResource("40_nmh0t")]
+transform = Transform3D(1.26886, 0, -0.449699, 0, 1.34619, 0, 0.449699, 0, 1.26886, 2.49283, -0.95, -7.9112)
+
+[node name="Plant_7_Big" parent="NearBand/Under3" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_lgsfa")
+
+[node name="Under4" parent="NearBand" instance=ExtResource("10_gddqn")]
+transform = Transform3D(0.939424, 0, -0.0751336, 0, 0.942423, 0, 0.0751336, 0, 0.939424, 6.37964, -0.95, -7.6283)
+
+[node name="Grass_Wispy_Tall" parent="NearBand/Under4" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Under5" parent="NearBand" instance=ExtResource("36_sgapm")]
+transform = Transform3D(0.546142, 0, -1.24657, 0, 1.36095, 0, 1.24657, 0, 0.546142, 14.9335, -0.95, -11.2738)
+
+[node name="Bush_Common" parent="NearBand/Under5" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_cu1n1")
+
+[node name="Under6" parent="NearBand" instance=ExtResource("39_boafl")]
+transform = Transform3D(1.22628, 0, 0.281235, 0, 1.25811, 0, -0.281235, 0, 1.22628, 19.3697, -0.95, -10.8862)
+
+[node name="Fern_1" parent="NearBand/Under6" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_lgsfa")
+
+[node name="Under7" parent="NearBand" instance=ExtResource("37_gliup")]
+transform = Transform3D(1.10726, 0, -0.692789, 0, 1.30613, 0, 0.692789, 0, 1.10726, 29.0038, -0.95, -8.89044)
+
+[node name="Plant_1_Big" parent="NearBand/Under7" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_lgsfa")
+
+[node name="Under8" parent="NearBand" instance=ExtResource("36_sgapm")]
+transform = Transform3D(-1.17701, 0, -0.143252, 0, 1.1857, 0, 0.143252, 0, -1.17701, 33.4055, -0.95, -11.9756)
+
+[node name="Bush_Common" parent="NearBand/Under8" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_cu1n1")
+
+[node name="Under9" parent="NearBand" instance=ExtResource("37_gliup")]
+transform = Transform3D(-0.821942, 0, -1.32552, 0, 1.55968, 0, 1.32552, 0, -0.821942, 37.6459, -0.95, -7.1229)
+
+[node name="Plant_1_Big" parent="NearBand/Under9" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_lgsfa")
+
+[node name="Under10" parent="NearBand" instance=ExtResource("39_boafl")]
+transform = Transform3D(-1.59261, 0, -0.417921, 0, 1.64653, 0, 0.417921, 0, -1.59261, 45.6695, -0.95, -9.0593)
+
+[node name="Fern_1" parent="NearBand/Under10" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_lgsfa")
+
+[node name="Under11" parent="NearBand" instance=ExtResource("40_nmh0t")]
+transform = Transform3D(0.187309, 0, 1.38604, 0, 1.39864, 0, -1.38604, 0, 0.187309, 49.3829, -0.95, -9.23663)
+
+[node name="Plant_7_Big" parent="NearBand/Under11" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_lgsfa")
+
+[node name="Under12" parent="NearBand" instance=ExtResource("10_gddqn")]
+transform = Transform3D(-1.5469, 0, -0.017813, 0, 1.547, 0, 0.017813, 0, -1.5469, 59.6125, -0.95, -7.72547)
+
+[node name="Grass_Wispy_Tall" parent="NearBand/Under12" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Under13" parent="NearBand" instance=ExtResource("36_sgapm")]
+transform = Transform3D(-0.932366, 0, 0.0989696, 0, 0.937604, 0, -0.0989696, 0, -0.932366, 63.0694, 3.05, -8.83761)
+
+[node name="Bush_Common" parent="NearBand/Under13" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_cu1n1")
+
+[node name="Under14" parent="NearBand" instance=ExtResource("39_boafl")]
+transform = Transform3D(0.298785, 0, -1.07518, 0, 1.11592, 0, 1.07518, 0, 0.298785, 67.0724, 3.05, -10.8555)
+
+[node name="Fern_1" parent="NearBand/Under14" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_lgsfa")
+
+[node name="Under15" parent="NearBand" instance=ExtResource("37_gliup")]
+transform = Transform3D(1.33425, 0, 1.11817, 0, 1.74084, 0, -1.11817, 0, 1.33425, 75.2345, 3.05, -8.90273)
+
+[node name="Plant_1_Big" parent="NearBand/Under15" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_lgsfa")
+
+[node name="Under16" parent="NearBand" instance=ExtResource("36_sgapm")]
+transform = Transform3D(1.2308, 0, -0.539533, 0, 1.34386, 0, 0.539533, 0, 1.2308, 82.3453, 3.05, -8.66507)
+
+[node name="Bush_Common" parent="NearBand/Under16" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_cu1n1")
+
+[node name="Under17" parent="NearBand" instance=ExtResource("37_gliup")]
+transform = Transform3D(0.134598, 0, -1.2624, 0, 1.26956, 0, 1.2624, 0, 0.134598, 86.0163, 3.05, -10.3906)
+
+[node name="Plant_1_Big" parent="NearBand/Under17" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_lgsfa")
+
+[node name="Under22" parent="NearBand" instance=ExtResource("39_boafl")]
+transform = Transform3D(0.560368, 0, 1.18332, 0, 1.3093, 0, -1.18332, 0, 0.560368, 119.434, 3.05, -8.77912)
+
+[node name="Fern_1" parent="NearBand/Under22" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_lgsfa")
+
+[node name="Under23" parent="NearBand" instance=ExtResource("37_gliup")]
+transform = Transform3D(-1.06224, 0, 1.06844, 0, 1.50663, 0, -1.06844, 0, -1.06224, 126.515, 3.05, -10.0356)
+
+[node name="Plant_1_Big" parent="NearBand/Under23" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_lgsfa")
+
+[node name="NearRock0" parent="NearBand" instance=ExtResource("3_a5map")]
+transform = Transform3D(1.19738, 0, 0.506244, 0, 1.3, 0, -0.506244, 0, 1.19738, 38, -1, -8.4)
+
+[node name="Rock_Medium_1" parent="NearBand/NearRock0" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_pyt3d")
+
+[node name="NearRock1" parent="NearBand" instance=ExtResource("5_sh4gm")]
+transform = Transform3D(-0.942578, 0, 0.567052, 0, 1.1, 0, -0.567052, 0, -0.942578, 90, 3, -8)
+
+[node name="Rock_Medium_2" parent="NearBand/NearRock1" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_pyt3d")
+
+[node name="NearRock2" parent="NearBand" instance=ExtResource("6_ob7jr")]
+transform = Transform3D(-0.154613, 0, 1.19, 0, 1.2, 0, -1.19, 0, -0.154613, 8, -1, -11)
+
+[node name="Rock_Medium_3" parent="NearBand/NearRock2" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_pyt3d")
+
+[node name="NearRock3" parent="NearBand" instance=ExtResource("3_a5map")]
+transform = Transform3D(0.566995, 0, 1.11401, 0, 1.25, 0, -1.11401, 0, 0.566995, 118, 3, -8.6)
+
+[node name="Rock_Medium_1" parent="NearBand/NearRock3" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_pyt3d")
+
+[node name="Verge0" parent="NearBand" instance=ExtResource("11_sne3y")]
+transform = Transform3D(-0.784958, 0, 0.0212169, 0, 0.785245, 0, -0.0212169, 0, -0.784958, -12.0003, -0.75, -4.34966)
+
+[node name="Grass_Common_Tall" parent="NearBand/Verge0" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Verge1" parent="NearBand" instance=ExtResource("7_kgey0")]
+transform = Transform3D(-0.651553, 0, 0.364196, 0, 0.746431, 0, -0.364196, 0, -0.651553, -5.17027, -0.75, -3.7)
+
+[node name="Grass_Common_Short" parent="NearBand/Verge1" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Verge2" parent="NearBand" instance=ExtResource("10_gddqn")]
+transform = Transform3D(-0.52391, 0, -0.739511, 0, 0.906288, 0, 0.739511, 0, -0.52391, 4.92377, -0.75, -4.2412)
+
+[node name="Grass_Wispy_Tall" parent="NearBand/Verge2" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Verge3" parent="NearBand" instance=ExtResource("11_sne3y")]
+transform = Transform3D(0.777296, 0, 0.0711692, 0, 0.780547, 0, -0.0711692, 0, 0.777296, 14.1355, -0.75, -4.53515)
+
+[node name="Grass_Common_Tall" parent="NearBand/Verge3" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Verge4" parent="NearBand" instance=ExtResource("7_kgey0")]
+transform = Transform3D(0.172794, 0, 0.576714, 0, 0.602043, 0, -0.576714, 0, 0.172794, 22.0553, -0.75, -4.63421)
+
+[node name="Grass_Common_Short" parent="NearBand/Verge4" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Verge5" parent="NearBand" instance=ExtResource("10_gddqn")]
+transform = Transform3D(0.22631, 0, -0.538211, 0, 0.583855, 0, 0.538211, 0, 0.22631, 30.8837, -0.75, -4.44535)
+
+[node name="Grass_Wispy_Tall" parent="NearBand/Verge5" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Verge6" parent="NearBand" instance=ExtResource("11_sne3y")]
+transform = Transform3D(0.650653, 0, 0.00860485, 0, 0.65071, 0, -0.00860485, 0, 0.650653, 38.7017, -0.75, -5.18551)
+
+[node name="Grass_Common_Tall" parent="NearBand/Verge6" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Verge7" parent="NearBand" instance=ExtResource("7_kgey0")]
+transform = Transform3D(0.80554, 0, -0.104787, 0, 0.812327, 0, 0.104787, 0, 0.80554, 42.3162, -0.75, -5.11504)
+
+[node name="Grass_Common_Short" parent="NearBand/Verge7" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Verge8" parent="NearBand" instance=ExtResource("10_gddqn")]
+transform = Transform3D(0.659534, 0, 0.0514104, 0, 0.661535, 0, -0.0514104, 0, 0.659534, 51.4113, -0.75, -4.9117)
+
+[node name="Grass_Wispy_Tall" parent="NearBand/Verge8" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Verge9" parent="NearBand" instance=ExtResource("11_sne3y")]
+transform = Transform3D(0.144402, 0, -0.895502, 0, 0.90707, 0, 0.895502, 0, 0.144402, 60.4769, -0.75, -4.57831)
+
+[node name="Grass_Common_Tall" parent="NearBand/Verge9" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Verge10" parent="NearBand" instance=ExtResource("7_kgey0")]
+transform = Transform3D(0.806254, 0, 0.27476, 0, 0.851786, 0, -0.27476, 0, 0.806254, 68.0234, 3.25, -4.84173)
+
+[node name="Grass_Common_Short" parent="NearBand/Verge10" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Verge11" parent="NearBand" instance=ExtResource("10_gddqn")]
+transform = Transform3D(0.100848, 0, 0.704293, 0, 0.711476, 0, -0.704293, 0, 0.100848, 75.1437, 3.25, -5.23146)
+
+[node name="Grass_Wispy_Tall" parent="NearBand/Verge11" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Verge12" parent="NearBand" instance=ExtResource("11_sne3y")]
+transform = Transform3D(-0.768024, 0, 0.0331715, 0, 0.76874, 0, -0.0331715, 0, -0.768024, 86.4063, 3.25, -5.17703)
+
+[node name="Grass_Common_Tall" parent="NearBand/Verge12" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Verge16" parent="NearBand" instance=ExtResource("7_kgey0")]
+transform = Transform3D(-0.0861015, 0, -0.777484, 0, 0.782237, 0, 0.777484, 0, -0.0861015, 116.512, 3.25, -4.15275)
+
+[node name="Grass_Common_Short" parent="NearBand/Verge16" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Verge17" parent="NearBand" instance=ExtResource("10_gddqn")]
+transform = Transform3D(-0.635893, 0, 0.329156, 0, 0.716033, 0, -0.329156, 0, -0.635893, 126.168, 3.25, -3.60879)
+
+[node name="Grass_Wispy_Tall" parent="NearBand/Verge17" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Verge18" parent="NearBand" instance=ExtResource("11_sne3y")]
+transform = Transform3D(-0.576152, 0, 0.46202, 0, 0.738522, 0, -0.46202, 0, -0.576152, 135.514, 3.25, -4.17379)
+
+[node name="Grass_Common_Tall" parent="NearBand/Verge18" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="Debris0" parent="NearBand" instance=ExtResource("41_58aeg")]
+transform = Transform3D(5.14418, 0, 0.481147, 0, 5.16663, 0, -0.481147, 0, 5.14418, -7.5601, -0.55, -6.84225)
+
+[node name="Pebble_Square_2" parent="NearBand/Debris0" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_uqg11")
+
+[node name="Debris1" parent="NearBand" instance=ExtResource("42_8kcsk")]
+transform = Transform3D(-4.44675, 0, -0.632976, 0, 4.49157, 0, 0.632976, 0, -4.44675, 1.20899, -0.55, -5.69879)
+
+[node name="Pebble_Round_1" parent="NearBand/Debris1" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_uqg11")
+
+[node name="Debris2" parent="NearBand" instance=ExtResource("43_ot2jw")]
+transform = Transform3D(4.0971, 0, 0.614353, 0, 4.1429, 0, -0.614353, 0, 4.0971, 9.24363, -0.55, -6.99498)
+
+[node name="Pebble_Square_4" parent="NearBand/Debris2" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_uqg11")
+
+[node name="Debris3" parent="NearBand" instance=ExtResource("44_2lnut")]
+transform = Transform3D(-3.30402, 0, -3.95062, 0, 5.15014, 0, 3.95062, 0, -3.30402, 21.5728, -0.55, -5.10746)
+
+[node name="Pebble_Round_3" parent="NearBand/Debris3" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_uqg11")
+
+[node name="Debris4" parent="NearBand" instance=ExtResource("41_58aeg")]
+transform = Transform3D(-0.135332, 0, -4.3184, 0, 4.32052, 0, 4.3184, 0, -0.135332, 29.8405, -0.55, -7.02128)
+
+[node name="Pebble_Square_2" parent="NearBand/Debris4" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_uqg11")
+
+[node name="Debris5" parent="NearBand" instance=ExtResource("42_8kcsk")]
+transform = Transform3D(4.02458, 0, 2.5862, 0, 4.7839, 0, -2.5862, 0, 4.02458, 39.6638, -0.55, -6.90785)
+
+[node name="Pebble_Round_1" parent="NearBand/Debris5" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_uqg11")
+
+[node name="Debris6" parent="NearBand" instance=ExtResource("43_ot2jw")]
+transform = Transform3D(-4.93832, 0, -2.54907, 0, 5.55741, 0, 2.54907, 0, -4.93832, 48.7625, -0.55, -5.87675)
+
+[node name="Pebble_Square_4" parent="NearBand/Debris6" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_uqg11")
+
+[node name="Debris7" parent="NearBand" instance=ExtResource("44_2lnut")]
+transform = Transform3D(-1.03828, 0, -4.92374, 0, 5.03202, 0, 4.92374, 0, -1.03828, 55.7188, -0.55, -6.04609)
+
+[node name="Pebble_Round_3" parent="NearBand/Debris7" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_uqg11")
+
+[node name="Debris8" parent="NearBand" instance=ExtResource("41_58aeg")]
+transform = Transform3D(-1.21025, 0, 4.4722, 0, 4.63306, 0, -4.4722, 0, -1.21025, 63.6809, 3.45, -6.78202)
+
+[node name="Pebble_Square_2" parent="NearBand/Debris8" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_uqg11")
+
+[node name="Debris9" parent="NearBand" instance=ExtResource("42_8kcsk")]
+transform = Transform3D(-2.62585, 0, 3.66252, 0, 4.50657, 0, -3.66252, 0, -2.62585, 76.095, 3.45, -5.69394)
+
+[node name="Pebble_Round_1" parent="NearBand/Debris9" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_uqg11")
+
+[node name="Debris10" parent="NearBand" instance=ExtResource("43_ot2jw")]
+transform = Transform3D(5.32381, 0, 1.00813, 0, 5.41842, 0, -1.00813, 0, 5.32381, 83.6404, 3.45, -4.87518)
+
+[node name="Pebble_Square_4" parent="NearBand/Debris10" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_uqg11")
+
+[node name="Debris14" parent="NearBand" instance=ExtResource("43_ot2jw")]
+transform = Transform3D(-1.66011, 0, -3.88902, 0, 4.22853, 0, 3.88902, 0, -1.66011, 120.839, 3.45, -7.1988)
+
+[node name="Pebble_Square_4" parent="NearBand/Debris14" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_uqg11")
+
+[node name="Camp" type="Node3D" parent="."]
+
+[node name="LeanTo" type="Node3D" parent="Camp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, -3.2)
+
+[node name="Tent" parent="Camp/LeanTo" instance=ExtResource("45_8dj4x")]
+transform = Transform3D(0.229281, 0, -0.0709248, 0, 0.24, 0, 0.0709248, 0, 0.229281, 0, -0.15, 0)
+
+[node name="Tent" parent="Camp/LeanTo/Tent/RootNode" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_h6qom")
+surface_material_override/1 = SubResource("StandardMaterial3D_h6qom")
+surface_material_override/2 = SubResource("StandardMaterial3D_h6qom")
+surface_material_override/3 = SubResource("StandardMaterial3D_h6qom")
+
+[node name="TentCrate" parent="Camp/LeanTo" instance=ExtResource("46_1spfo")]
+transform = Transform3D(0.596756, 0, 0.326009, 0, 0.68, 0, -0.326009, 0, 0.596756, 3.1, 0, 1.2)
+
+[node name="Crate_Wooden" parent="Camp/LeanTo/TentCrate" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_joshy")
+surface_material_override/1 = SubResource("ShaderMaterial_4ixsy")
+
+[node name="Overgrowth" parent="Camp/LeanTo" instance=ExtResource("7_kgey0")]
+transform = Transform3D(0.62161, 0, 0.783327, 0, 1, 0, -0.783327, 0, 0.62161, 2.2, -0.9, -0.9)
+
+[node name="Grass_Common_Short" parent="Camp/LeanTo/Overgrowth" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_s3lmp")
+
+[node name="FireRing_obj02" type="Node3D" parent="Camp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 0)
+script = ExtResource("50_6imji")
+
+[node name="Stone0" parent="Camp/FireRing_obj02" instance=ExtResource("3_a5map")]
+transform = Transform3D(0.147148, 0, -0.0587993, 0, 0.158461, 0, 0.0587993, 0, 0.147148, 1.57, -0.05, 0)
+
+[node name="Stone1" parent="Camp/FireRing_obj02" instance=ExtResource("5_sh4gm")]
+transform = Transform3D(0.156285, 0, 0.0496585, 0, 0.163985, 0, -0.0496585, 0, 0.156285, 1.20269, -0.05, 0.706424)
+
+[node name="Stone2" parent="Camp/FireRing_obj02" instance=ExtResource("6_ob7jr")]
+transform = Transform3D(0.031954, 0, 0.15088, 0, 0.154227, 0, -0.15088, 0, 0.031954, 0.272628, -0.05, 1.0823)
+
+[node name="Stone3" parent="Camp/FireRing_obj02" instance=ExtResource("5_sh4gm")]
+transform = Transform3D(-0.0739633, 0, 0.17374, 0, 0.188828, 0, -0.17374, 0, -0.0739633, -0.575, -0.05, 0.69715)
+
+[node name="Stone4" parent="Camp/FireRing_obj02" instance=ExtResource("3_a5map")]
+transform = Transform3D(-0.15908, 0, 0.00635433, 0, 0.159207, 0, -0.00635433, 0, -0.15908, -1.08065, -0.05, 0.275326)
+
+[node name="Stone5" parent="Camp/FireRing_obj02" instance=ExtResource("5_sh4gm")]
+transform = Transform3D(-0.179414, 0, -0.00253091, 0, 0.179432, 0, 0.00253091, 0, -0.179414, -1.08065, -0.05, -0.275326)
+
+[node name="Stone6" parent="Camp/FireRing_obj02" instance=ExtResource("6_ob7jr")]
+transform = Transform3D(-0.0817051, 0, -0.167243, 0, 0.186134, 0, 0.167243, 0, -0.0817051, -0.575, -0.05, -0.69715)
+
+[node name="Stone7" parent="Camp/FireRing_obj02" instance=ExtResource("5_sh4gm")]
+transform = Transform3D(-0.0443823, 0, -0.195023, 0, 0.20001, 0, 0.195023, 0, -0.0443823, 0.272628, -0.05, -1.0823)
+
+[node name="Stone8" parent="Camp/FireRing_obj02" instance=ExtResource("3_a5map")]
+transform = Transform3D(0.166951, 0, -0.0846244, 0, 0.187174, 0, 0.0846244, 0, 0.166951, 1.20269, -0.05, -0.706424)
+
+[node name="Bonfire" parent="Camp/FireRing_obj02" instance=ExtResource("51_7do31")]
+transform = Transform3D(0.247601, 0, 0.169393, 0, 0.3, 0, -0.169393, 0, 0.247601, 0, -0.04, 0)
+
+[node name="Bonfire_Fire" parent="Camp/FireRing_obj02/Bonfire/RootNode" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_h6qom")
+surface_material_override/1 = SubResource("StandardMaterial3D_h6qom")
+surface_material_override/2 = SubResource("StandardMaterial3D_275fg")
+
+[node name="FireLight" type="OmniLight3D" parent="Camp/FireRing_obj02"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+light_color = Color(1, 0.66, 0.32, 1)
+light_energy = 2.6
+shadow_enabled = true
+omni_range = 17.0
+omni_attenuation = 1.4
+
+[node name="LogSpare" parent="Camp/FireRing_obj02" instance=ExtResource("52_otqge")]
+transform = Transform3D(0.094213, 0, 0.24233, 0, 0.26, 0, -0.24233, 0, 0.094213, 2.1, 0, 1)
+
+[node name="WoodLog" parent="Camp/FireRing_obj02/LogSpare/RootNode" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_h6qom")
+surface_material_override/1 = SubResource("StandardMaterial3D_h6qom")
+
+[node name="CookPot" parent="Camp/FireRing_obj02" instance=ExtResource("53_onpl2")]
+transform = Transform3D(-0.221218, 0, 0.202639, 0, 0.3, 0, -0.202639, 0, -0.221218, -1.8, 0, 0.8)
+
+[node name="Pot" parent="Camp/FireRing_obj02/CookPot/RootNode" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_h6qom")
+surface_material_override/1 = SubResource("StandardMaterial3D_h6qom")
+
+[node name="Cups_obj01" type="Node3D" parent="Camp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.2, 0, 1.4)
+
+[node name="MugWhole" parent="Camp/Cups_obj01" instance=ExtResource("54_nxnpf")]
+transform = Transform3D(3.13161, 0, 1.32402, 0, 3.4, 0, -1.32402, 0, 3.13161, -0.62, 0, 0.18)
+
+[node name="Mug" parent="Camp/Cups_obj01/MugWhole" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_4ixsy")
+surface_material_override/1 = SubResource("ShaderMaterial_joshy")
+
+[node name="MugTipped" parent="Camp/Cups_obj01" instance=ExtResource("54_nxnpf")]
+transform = Transform3D(7.50296e-08, 1.71648, 2.93491, 3.4, -1.48619e-07, 0, 1.28289e-07, 2.93491, -1.71648, 0.74, 0.26, -0.16)
+
+[node name="Mug" parent="Camp/Cups_obj01/MugTipped" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_4ixsy")
+surface_material_override/1 = SubResource("ShaderMaterial_joshy")
+
+[node name="DryWell_obj08" type="Node3D" parent="Camp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0, 0)
+
+[node name="Rim" type="StaticBody3D" parent="Camp/DryWell_obj08"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Camp/DryWell_obj08/Rim"]
+shape = SubResource("BoxShape3D_s1oe3")
+
+[node name="OuterWall" type="MeshInstance3D" parent="Camp/DryWell_obj08/Rim"]
+transform = Transform3D(1.5, 0, 0, 0, 1.9, 0, 0, 0, 1.5, 0, -0.15, 0)
+material_override = SubResource("StandardMaterial3D_kls8v")
+mesh = SubResource("CylinderMesh_m3cxq")
+
+[node name="Plinth" type="MeshInstance3D" parent="Camp/DryWell_obj08/Rim"]
+transform = Transform3D(1.7, 0, 0, 0, 0.42, 0, 0, 0, 1.7, 0, -0.02, 0)
+material_override = SubResource("StandardMaterial3D_kls8v")
+mesh = SubResource("CylinderMesh_m3cxq")
+
+[node name="Coping" type="MeshInstance3D" parent="Camp/DryWell_obj08/Rim"]
+transform = Transform3D(1, 0, 0, 0, 0.42, 0, 0, 0, 1, 0, 0.78, 0)
+material_override = SubResource("StandardMaterial3D_kls8v")
+mesh = SubResource("TorusMesh_um7vf")
+
+[node name="Throat" type="MeshInstance3D" parent="Camp/DryWell_obj08"]
+transform = Transform3D(1.3, 0, 0, 0, 4, 0, 0, 0, 1.3, 0, -1.05, 0)
+material_override = SubResource("StandardMaterial3D_vdn55")
+mesh = SubResource("CylinderMesh_m3cxq")
+
+[node name="ShaftFloor" type="MeshInstance3D" parent="Camp/DryWell_obj08"]
+transform = Transform3D(1.24, 0, 0, 0, 0.12, 0, 0, 0, 1.24, 0, -3, 0)
+material_override = SubResource("StandardMaterial3D_gy4fg")
+mesh = SubResource("CylinderMesh_f346a")
+
+[node name="Water" type="MeshInstance3D" parent="Camp/DryWell_obj08"]
+transform = Transform3D(1.26, 0, 0, 0, 0.1, 0, 0, 0, 1.26, 0, -2.8, 0)
+material_override = SubResource("StandardMaterial3D_fpveh")
+mesh = SubResource("CylinderMesh_f346a")
+
+[node name="RimStone0" parent="Camp/DryWell_obj08" instance=ExtResource("3_a5map")]
+transform = Transform3D(0.140906, 0, 0.0514347, 0, 0.15, 0, -0.0514347, 0, 0.140906, 0.95816, -0.08, 0.349756)
+
+[node name="RimStone1" parent="Camp/DryWell_obj08" instance=ExtResource("5_sh4gm")]
+transform = Transform3D(-0.00537497, 0, 0.149904, 0, 0.15, 0, -0.149904, 0, -0.00537497, -0.0365497, -0.08, 1.01934)
+
+[node name="RimStone2" parent="Camp/DryWell_obj08" instance=ExtResource("6_ob7jr")]
+transform = Transform3D(-0.144228, 0, 0.0412109, 0, 0.15, 0, -0.0412109, 0, -0.144228, -0.980749, -0.08, 0.280234)
+
+[node name="RimStone3" parent="Camp/DryWell_obj08" instance=ExtResource("5_sh4gm")]
+transform = Transform3D(-0.0837627, 0, -0.124434, 0, 0.15, 0, 0.124434, 0, -0.0837627, -0.569587, -0.08, -0.846151)
+
+[node name="RimStone4" parent="Camp/DryWell_obj08" instance=ExtResource("3_a5map")]
+transform = Transform3D(0.0924596, 0, -0.118115, 0, 0.15, 0, 0.118115, 0, 0.0924596, 0.628725, -0.08, -0.803184)
+
+[node name="Rope" parent="Camp/DryWell_obj08" instance=ExtResource("55_hg41m")]
+transform = Transform3D(-0.559076, 0, 0.768072, 0, 0.95, 0, -0.768072, 0, -0.559076, 1.28, -0.02, 1.3)
+
+[node name="Rope_1" parent="Camp/DryWell_obj08/Rope" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_joshy")
+
+[node name="Bucket" parent="Camp/DryWell_obj08" instance=ExtResource("56_wwiy6")]
+transform = Transform3D(0.870883, 0, 0.896695, 0, 1.25, 0, -0.896695, 0, 0.870883, 1.35, 0, 0.75)
+
+[node name="Bucket_Wooden_1" parent="Camp/DryWell_obj08/Bucket" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_joshy")
+surface_material_override/1 = SubResource("ShaderMaterial_4ixsy")
+
+[node name="HeavySlab_obj06" type="Node3D" parent="Camp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 0)
+
+[node name="Rock" type="Node3D" parent="Camp/HeavySlab_obj06"]
+
+[node name="Weight" type="StaticBody3D" parent="Camp/HeavySlab_obj06/Rock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Camp/HeavySlab_obj06/Rock/Weight"]
+shape = SubResource("BoxShape3D_1e1yo")
+
+[node name="Mass" parent="Camp/HeavySlab_obj06/Rock" instance=ExtResource("6_ob7jr")]
+transform = Transform3D(1.57999, 0.218161, 1.12843, -0.0970649, 2.33756, -0.175263, -1.13873, 0.103445, 1.58064, 0.05, 1.05, 0)
+
+[node name="Rock_Medium_3" parent="Camp/HeavySlab_obj06/Rock/Mass" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_pyt3d")
+
+[node name="Shard" parent="Camp/HeavySlab_obj06/Rock" instance=ExtResource("5_sh4gm")]
+transform = Transform3D(-0.63249, 0.021719, 0.568155, 0.107547, 0.515332, 0.0479712, -0.631181, 0.0660434, -0.561159, -2.35, 0.1, 0.62)
+
+[node name="Rock_Medium_2" parent="Camp/HeavySlab_obj06/Rock/Shard" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_pyt3d")
+
+[node name="Shard2" parent="Camp/HeavySlab_obj06/Rock" instance=ExtResource("3_a5map")]
+transform = Transform3D(0.453435, 0.0595729, 0.513871, -0.0587795, 0.435942, -0.0724537, -0.581843, 0.00238555, 0.407783, 2.55, 0.06, -0.85)
+
+[node name="Rock_Medium_1" parent="Camp/HeavySlab_obj06/Rock/Shard2" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_pyt3d")
+
+[node name="Gap" type="MeshInstance3D" parent="Camp/HeavySlab_obj06"]
+transform = Transform3D(1.88634, 0, 0.137669, 0, 0.34, 0, -0.227453, 0, 1.14173, 1.05, 0.13, 0.8)
+material_override = SubResource("StandardMaterial3D_gy4fg")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Prop" parent="Camp/HeavySlab_obj06" instance=ExtResource("41_58aeg")]
+transform = Transform3D(1.98859, 0, 1.67497, 0, 2.6, 0, -1.67497, 0, 1.98859, 1.62, -0.04, 1.18)
+
+[node name="Pebble_Square_2" parent="Camp/HeavySlab_obj06/Prop" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_p20yr")
+
+[node name="Pinned" type="MeshInstance3D" parent="Camp/HeavySlab_obj06"]
+transform = Transform3D(0.592309, 0, 0.130029, 0, 0.17, 0, -0.183223, 0, 0.420348, 1.3, 0.11, 1.12)
+material_override = SubResource("StandardMaterial3D_by57y")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Spoil0" type="MeshInstance3D" parent="Camp/HeavySlab_obj06"]
+transform = Transform3D(1.5, 0, 0, 0, 0.55, 0, 0, 0, 1.2, 1.05674, -0.42, 1.13582)
+material_override = SubResource("StandardMaterial3D_lnxs0")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="Spoil1" type="MeshInstance3D" parent="Camp/HeavySlab_obj06"]
+transform = Transform3D(1.5, 0, 0, 0, 0.55, 0, 0, 0, 1.2, -1.68162, -0.42, 0.212667)
+material_override = SubResource("StandardMaterial3D_lnxs0")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="Spoil2" type="MeshInstance3D" parent="Camp/HeavySlab_obj06"]
+transform = Transform3D(1.5, 0, 0, 0, 0.55, 0, 0, 0, 1.2, 0.624879, -0.42, -1.34849)
+material_override = SubResource("StandardMaterial3D_lnxs0")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="Chip0" parent="Camp/HeavySlab_obj06" instance=ExtResource("42_8kcsk")]
+transform = Transform3D(-0.61425, 0, 1.79797, 0, 1.9, 0, -1.79797, 0, -0.61425, -2.3, -0.06, -0.8)
+
+[node name="Pebble_Round_1" parent="Camp/HeavySlab_obj06/Chip0" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_p20yr")
+
+[node name="Chip1" parent="Camp/HeavySlab_obj06" instance=ExtResource("43_ot2jw")]
+transform = Transform3D(1.5658, 0, 0.662011, 0, 1.7, 0, -0.662011, 0, 1.5658, 2.1, -0.06, -1.2)
+
+[node name="Pebble_Square_4" parent="Camp/HeavySlab_obj06/Chip1" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_p20yr")
+
+[node name="Foliage_obj07" type="StaticBody3D" parent="Camp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53, 1.6, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Camp/Foliage_obj07"]
+shape = SubResource("BoxShape3D_omx4w")
+
+[node name="Plant0" parent="Camp/Foliage_obj07" instance=ExtResource("37_gliup")]
+transform = Transform3D(1.38159, 0, 0.584127, 0, 1.5, 0, -0.584127, 0, 1.38159, -0.3, -1.6, 1.5)
+
+[node name="Plant_1_Big" parent="Camp/Foliage_obj07/Plant0" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_ujkhw")
+
+[node name="Plant1" parent="Camp/Foliage_obj07" instance=ExtResource("37_gliup")]
+transform = Transform3D(-1.13267, 0, 1.2677, 0, 1.7, 0, -1.2677, 0, -1.13267, 0.4, -1.6, -1.4)
+
+[node name="Plant_1_Big" parent="Camp/Foliage_obj07/Plant1" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_ujkhw")
+
+[node name="Plant2" parent="Camp/Foliage_obj07" instance=ExtResource("37_gliup")]
+transform = Transform3D(-0.747271, 0, -1.06376, 0, 1.3, 0, 1.06376, 0, -0.747271, 0, -0.2, 0.2)
+
+[node name="Plant_1_Big" parent="Camp/Foliage_obj07/Plant2" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_ujkhw")
+
+[node name="Fern0" parent="Camp/Foliage_obj07" instance=ExtResource("39_boafl")]
+transform = Transform3D(0.756423, 0, 1.17806, 0, 1.4, 0, -1.17806, 0, 0.756423, -0.2, -1.6, 0.4)
+
+[node name="Fern_1" parent="Camp/Foliage_obj07/Fern0" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_ujkhw")
+
+[node name="Bush0" parent="Camp/Foliage_obj07" instance=ExtResource("36_sgapm")]
+transform = Transform3D(1.37209, 0, 0.278137, 0, 1.4, 0, -0.278137, 0, 1.37209, 0.2, -0.9, 1.9)
+
+[node name="Bush_Common" parent="Camp/Foliage_obj07/Bush0" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_h17gl")
+
+[node name="Bush1" parent="Camp/Foliage_obj07" instance=ExtResource("36_sgapm")]
+transform = Transform3D(-1.48499, 0, 0.21168, 0, 1.5, 0, -0.21168, 0, -1.48499, -0.1, -0.9, -1.8)
+
+[node name="Bush_Common" parent="Camp/Foliage_obj07/Bush1" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_h17gl")
+
+[node name="BootLedge_obj03" type="Node3D" parent="Camp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.5, 4, 0)
+
+[node name="LipRockA" parent="Camp/BootLedge_obj03" instance=ExtResource("6_ob7jr")]
+transform = Transform3D(0.905719, 0, 0.932563, 0, 1.3, 0, -0.932563, 0, 0.905719, -2.4, -0.35, 1.6)
+
+[node name="Rock_Medium_3" parent="Camp/BootLedge_obj03/LipRockA" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_pyt3d")
+
+[node name="LipRockB" parent="Camp/BootLedge_obj03" instance=ExtResource("3_a5map")]
+transform = Transform3D(-0.580573, 0, 0.992691, 0, 1.15, 0, -0.992691, 0, -0.580573, 2.2, -0.3, 1.4)
+
+[node name="Rock_Medium_1" parent="Camp/BootLedge_obj03/LipRockB" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_pyt3d")
+
+[node name="LipRockC" parent="Camp/BootLedge_obj03" instance=ExtResource("5_sh4gm")]
+transform = Transform3D(-0.882419, 0, -1.02168, 0, 1.35, 0, 1.02168, 0, -0.882419, 0.4, -0.25, -1.5)
+
+[node name="Rock_Medium_2" parent="Camp/BootLedge_obj03/LipRockC" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_pyt3d")
+
+[node name="FaceRockA" parent="Camp/BootLedge_obj03" instance=ExtResource("3_a5map")]
+transform = Transform3D(0.186964, 0, 1.08399, 0, 1.1, 0, -1.08399, 0, 0.186964, -2.2, -2.6, 2.2)
+
+[node name="Rock_Medium_1" parent="Camp/BootLedge_obj03/FaceRockA" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_pyt3d")
+
+[node name="FaceRockB" parent="Camp/BootLedge_obj03" instance=ExtResource("6_ob7jr")]
+transform = Transform3D(-0.949178, 0, 0.0395017, 0, 0.95, 0, -0.0395017, 0, -0.949178, 1.6, -3.3, 2)
+
+[node name="Rock_Medium_3" parent="Camp/BootLedge_obj03/FaceRockB" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_pyt3d")
+
+[node name="BootShaftL" type="MeshInstance3D" parent="Camp/BootLedge_obj03"]
+transform = Transform3D(0.26, 0, 0, 0, 0.62, 0, 0, 0, 0.26, -0.6, 0.28, 0.4)
+material_override = SubResource("StandardMaterial3D_by57y")
+mesh = SubResource("CylinderMesh_f346a")
+
+[node name="BootFootL" type="MeshInstance3D" parent="Camp/BootLedge_obj03"]
+transform = Transform3D(0.26, 0, 0, 0, 0.16, 0, 0, 0, 0.5, -0.6, 0.05, 0.55)
+material_override = SubResource("StandardMaterial3D_by57y")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="BootShaftR" type="MeshInstance3D" parent="Camp/BootLedge_obj03"]
+transform = Transform3D(0.0532553, -0.495699, 0.146807, 0.251866, 0.153869, 0, -0.0364339, 0.339126, 0.214587, 0.35, 0.03, -0.3)
+material_override = SubResource("StandardMaterial3D_by57y")
+mesh = SubResource("CylinderMesh_f346a")
+
+[node name="BootFootR" type="MeshInstance3D" parent="Camp/BootLedge_obj03"]
+transform = Transform3D(0.214587, 0, 0.282321, 0, 0.16, 0, -0.146807, 0, 0.412668, 0.72, 0.02, -0.18)
+material_override = SubResource("StandardMaterial3D_by57y")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="TallyTree_obj12" type="Node3D" parent="Camp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76, 4, -2.2)
+
+[node name="Trunk" parent="Camp/TallyTree_obj12" instance=ExtResource("57_535py")]
+transform = Transform3D(0.92, 0, 0, 0, 0.92, 0, 0, 0, 0.92, 0, -1, 0)
+
+[node name="DeadTree_2" parent="Camp/TallyTree_obj12/Trunk" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_qfb4y")
+
+[node name="Mark0" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, -0.36, 3.2, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark1" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, -0.36, 3.4, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark2" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, -0.36, 3.6, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark3" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, -0.36, 3.8, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark4" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, -0.36, 4, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark5" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, -0.36, 4.2, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark6" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, -0.36, 4.4, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark7" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, -0.36, 4.6, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark8" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, -0.36, 4.8, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark9" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, -0.36, 5, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark10" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, -0.36, 5.2, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark11" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, -0.36, 5.4, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark12" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, -0.36, 5.6, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark13" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, -0.36, 5.8, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark14" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, -0.02, 3.2, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark15" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, -0.02, 3.4, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark16" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, -0.02, 3.6, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark17" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, -0.02, 3.8, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark18" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, -0.02, 4, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark19" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, -0.02, 4.2, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark20" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, -0.02, 4.4, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark21" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, -0.02, 4.6, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark22" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, -0.02, 4.8, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark23" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, -0.02, 5, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark24" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, -0.02, 5.2, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark25" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, -0.02, 5.4, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark26" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, -0.02, 5.6, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark27" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, -0.02, 5.8, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark28" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, 0.32, 3.2, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark29" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, 0.32, 3.4, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark30" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, 0.32, 3.6, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark31" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, 0.32, 3.8, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark32" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, 0.32, 4, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark33" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, 0.32, 4.2, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark34" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, 0.32, 4.4, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark35" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, 0.32, 4.6, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark36" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, 0.32, 4.8, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark37" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, 0.32, 5, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark38" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, 0.32, 5.2, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark39" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, 0.32, 5.4, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Mark40" type="MeshInstance3D" parent="Camp/TallyTree_obj12"]
+transform = Transform3D(0.1, 0, 0, 0, 0.3, 0, 0, 0, 0.1, 0.32, 5.6, 0.62)
+material_override = SubResource("StandardMaterial3D_xd17m")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="CountShelf" type="Node3D" parent="Camp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 4, -1.4)
+
+[node name="Shelf" type="StaticBody3D" parent="Camp/CountShelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Camp/CountShelf/Shelf"]
+shape = SubResource("BoxShape3D_r5rth")
+
+[node name="ShelfRockA" parent="Camp/CountShelf" instance=ExtResource("6_ob7jr")]
+transform = Transform3D(1.79904, 0, 0.982822, 0, 2.05, 0, -0.982822, 0, 1.79904, -0.1, 1.5, 1.2)
+
+[node name="Rock_Medium_3" parent="Camp/CountShelf/ShelfRockA" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_pyt3d")
+
+[node name="ShelfRockB" parent="Camp/CountShelf" instance=ExtResource("3_a5map")]
+transform = Transform3D(-1.62809, 0, 0.979453, 0, 1.9, 0, -0.979453, 0, -1.62809, 1.5, 0.9, 0.9)
+
+[node name="Rock_Medium_1" parent="Camp/CountShelf/ShelfRockB" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_pyt3d")
+
+[node name="ShelfRockC" parent="Camp/CountShelf" instance=ExtResource("5_sh4gm")]
+transform = Transform3D(-0.841678, 0, -1.92395, 0, 2.1, 0, 1.92395, 0, -0.841678, 0.2, 2.6, -1.1)
+
+[node name="Rock_Medium_2" parent="Camp/CountShelf/ShelfRockC" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_pyt3d")
+
+[node name="ShelfTop" type="MeshInstance3D" parent="Camp/CountShelf"]
+transform = Transform3D(4.19475, 0, 0.229904, 0, 0.4, 0, -0.209912, 0, 4.59425, 0, 3.95, 0)
+material_override = SubResource("StandardMaterial3D_gt6a1")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Bedrolls_obj04" type="Node3D" parent="Camp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86.3, 4, 0)
+
+[node name="His" type="MeshInstance3D" parent="Camp/Bedrolls_obj04"]
+transform = Transform3D(-2.4022e-08, -1.29896, 0.0219941, 0.55, -5.68248e-08, 0, 9.61394e-10, 0.0519861, 0.54956, -2.3, 0.14, 0.9)
+material_override = SubResource("StandardMaterial3D_4id5h")
+mesh = SubResource("CapsuleMesh_g6vs1")
+
+[node name="Hers" type="MeshInstance3D" parent="Camp/Bedrolls_obj04"]
+transform = Transform3D(-2.40304e-08, -1.29941, -0.0164975, 0.55, -5.68248e-08, 0, -7.2113e-10, -0.0389941, 0.549753, 2.3, 0.14, -0.6)
+material_override = SubResource("StandardMaterial3D_srxlp")
+mesh = SubResource("CapsuleMesh_g6vs1")
+
+[node name="PackHis" parent="Camp/Bedrolls_obj04" instance=ExtResource("58_nfhwr")]
+transform = Transform3D(0.105674, 0, 0.133166, 0, 0.17, 0, -0.133166, 0, 0.105674, -3.8, 0.3, 1.1)
+
+[node name="Backpack" parent="Camp/Bedrolls_obj04/PackHis/RootNode" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_h6qom")
+surface_material_override/1 = SubResource("StandardMaterial3D_h6qom")
+surface_material_override/2 = SubResource("StandardMaterial3D_h6qom")
+surface_material_override/3 = SubResource("StandardMaterial3D_h6qom")
+
+[node name="BarrelSpare" parent="Camp/Bedrolls_obj04" instance=ExtResource("59_ubpsj")]
+transform = Transform3D(0.701535, 0, 0.479946, 0, 0.85, 0, -0.479946, 0, 0.701535, 4.4, 0, 1.5)
+
+[node name="Barrel" parent="Camp/Bedrolls_obj04/BarrelSpare" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_joshy")
+surface_material_override/1 = SubResource("ShaderMaterial_4ixsy")
+
+[node name="SmokeCh2" type="Node3D" parent="Camp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 0, -40)
+
+[node name="Puff0" type="MeshInstance3D" parent="Camp/SmokeCh2"]
+transform = Transform3D(2.4, 0, 0, 0, 2.1, 0, 0, 0, 2.1, 0, 6, 0)
+material_override = SubResource("StandardMaterial3D_h3d1p")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="Puff1" type="MeshInstance3D" parent="Camp/SmokeCh2"]
+transform = Transform3D(3.72, 0, 0, 0, 3.255, 0, 0, 0, 3.255, 1.2, 9.2, 0)
+material_override = SubResource("StandardMaterial3D_h3d1p")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="Puff2" type="MeshInstance3D" parent="Camp/SmokeCh2"]
+transform = Transform3D(5.04, 0, 0, 0, 4.41, 0, 0, 0, 4.41, 2.4, 12.4, 0)
+material_override = SubResource("StandardMaterial3D_h3d1p")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="Puff3" type="MeshInstance3D" parent="Camp/SmokeCh2"]
+transform = Transform3D(6.36, 0, 0, 0, 5.565, 0, 0, 0, 5.565, 3.6, 15.6, 0)
+material_override = SubResource("StandardMaterial3D_h3d1p")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="Puff4" type="MeshInstance3D" parent="Camp/SmokeCh2"]
+transform = Transform3D(7.68, 0, 0, 0, 6.72, 0, 0, 0, 6.72, 4.8, 18.8, 0)
+material_override = SubResource("StandardMaterial3D_h3d1p")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="Puff5" type="MeshInstance3D" parent="Camp/SmokeCh2"]
+transform = Transform3D(9, 0, 0, 0, 7.875, 0, 0, 0, 7.875, 6, 22, 0)
+material_override = SubResource("StandardMaterial3D_h3d1p")
+mesh = SubResource("SphereMesh_tmb6s")
+
+[node name="Gateposts" type="Node3D" parent="Camp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 4, 0)
+
+[node name="PostL" type="MeshInstance3D" parent="Camp/Gateposts"]
+transform = Transform3D(1.6, 0, 0, 0, 5.8, 0, 0, 0, 1.6, 0, 2.9, -3.4)
+material_override = SubResource("ShaderMaterial_vv4kp")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="RibL" type="MeshInstance3D" parent="Camp/Gateposts"]
+transform = Transform3D(0.5, 0, 0, 0, 5.2, 0, 0, 0, 1.1, 0.95, 2.9, -3.4)
+material_override = SubResource("ShaderMaterial_0h32t")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="CapL" type="MeshInstance3D" parent="Camp/Gateposts"]
+transform = Transform3D(2.2, 0, 0, 0, 0.7, 0, 0, 0, 2.2, 0, 6, -3.4)
+material_override = SubResource("ShaderMaterial_0h32t")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="PostFootL" parent="Camp/Gateposts" instance=ExtResource("5_sh4gm")]
+transform = Transform3D(-0.630921, 0, -0.40551, 0, 0.75, 0, 0.40551, 0, -0.630921, 0, -0.25, -4.4)
+
+[node name="Rock_Medium_2" parent="Camp/Gateposts/PostFootL" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_pyt3d")
+
+[node name="PostR" type="MeshInstance3D" parent="Camp/Gateposts"]
+transform = Transform3D(1.6, 0, 0, 0, 5.8, 0, 0, 0, 1.6, 0, 2.9, 3.4)
+material_override = SubResource("ShaderMaterial_vv4kp")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="RibR" type="MeshInstance3D" parent="Camp/Gateposts"]
+transform = Transform3D(0.5, 0, 0, 0, 5.2, 0, 0, 0, 1.1, 0.95, 2.9, 3.4)
+material_override = SubResource("ShaderMaterial_0h32t")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="CapR" type="MeshInstance3D" parent="Camp/Gateposts"]
+transform = Transform3D(2.2, 0, 0, 0, 0.7, 0, 0, 0, 2.2, 0, 6, 3.4)
+material_override = SubResource("ShaderMaterial_0h32t")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="PostFootR" parent="Camp/Gateposts" instance=ExtResource("5_sh4gm")]
+transform = Transform3D(0.0134538, 0, 0.749879, 0, 0.75, 0, -0.749879, 0, 0.0134538, 0, -0.25, 4.4)
+
+[node name="Rock_Medium_2" parent="Camp/Gateposts/PostFootR" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_pyt3d")
+
+[node name="Lintel" type="MeshInstance3D" parent="Camp/Gateposts"]
+transform = Transform3D(1.4, 0, 0, 0, 0.9, 0, 0, 0, 9.2, 0, 6.5, 0)
+material_override = SubResource("ShaderMaterial_0h32t")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="LintelCap" type="MeshInstance3D" parent="Camp/Gateposts"]
+transform = Transform3D(2, 0, 0, 0, 0.4, 0, 0, 0, 8.4, 0, 7.1, 0)
+material_override = SubResource("ShaderMaterial_jn4lo")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Foreground" type="Node3D" parent="."]
+
+[node name="Silhouette0" parent="Foreground" instance=ExtResource("36_sgapm")]
+transform = Transform3D(0.876929, 0, -0.701909, 0, 1.12325, 0, 0.701909, 0, 0.876929, -5, -1.82208, 4.6)
+
+[node name="Bush_Common" parent="Foreground/Silhouette0" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_h3grx")
+
+[node name="Silhouette1" parent="Foreground" instance=ExtResource("10_gddqn")]
+transform = Transform3D(0.866333, 0, -0.53126, 0, 1.01625, 0, 0.53126, 0, 0.866333, 4, -1.81296, 4.6)
+
+[node name="Grass_Wispy_Tall" parent="Foreground/Silhouette1" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_aova1")
+
+[node name="Silhouette2" parent="Foreground" instance=ExtResource("39_boafl")]
+transform = Transform3D(0.940507, 0, -0.587431, 0, 1.10889, 0, 0.587431, 0, 0.940507, 16, -1.97722, 4.6)
+
+[node name="Fern_1" parent="Foreground/Silhouette2" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_ymxpt")
+
+[node name="Silhouette3" parent="Foreground" instance=ExtResource("11_sne3y")]
+transform = Transform3D(1.14884, 0, 0.126866, 0, 1.15582, 0, -0.126866, 0, 1.14884, 28.5, -1.8185, 4.6)
+
+[node name="Grass_Common_Tall" parent="Foreground/Silhouette3" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_aova1")
+
+[node name="Silhouette4" parent="Foreground" instance=ExtResource("36_sgapm")]
+transform = Transform3D(-0.781365, 0, 0.619577, 0, 0.997199, 0, -0.619577, 0, -0.781365, 39, -1.78958, 4.6)
+
+[node name="Bush_Common" parent="Foreground/Silhouette4" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_h3grx")
+
+[node name="Silhouette5" parent="Foreground" instance=ExtResource("37_gliup")]
+transform = Transform3D(0.223132, 0, -0.991775, 0, 1.01657, 0, 0.991775, 0, 0.223132, 48.5, -1.77307, 4.6)
+
+[node name="Plant_1_Big" parent="Foreground/Silhouette5" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_ymxpt")
+
+[node name="Silhouette6" parent="Foreground" instance=ExtResource("39_boafl")]
+transform = Transform3D(-0.666706, 0, 0.989056, 0, 1.19278, 0, -0.989056, 0, -0.666706, 58.5, -1.88871, 4.6)
+
+[node name="Fern_1" parent="Foreground/Silhouette6" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_ymxpt")
+
+[node name="Silhouette7" parent="Foreground" instance=ExtResource("10_gddqn")]
+transform = Transform3D(0.33662, 0, 1.03781, 0, 1.09104, 0, -1.03781, 0, 0.33662, 70.5, 2.07629, 4.6)
+
+[node name="Grass_Wispy_Tall" parent="Foreground/Silhouette7" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_aova1")
+
+[node name="Silhouette8" parent="Foreground" instance=ExtResource("36_sgapm")]
+transform = Transform3D(0.740055, 0, -0.599355, 0, 0.952317, 0, 0.599355, 0, 0.740055, 86, 2.16544, 4.6)
+
+[node name="Bush_Common" parent="Foreground/Silhouette8" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_h3grx")
+
+[node name="Silhouette9" parent="Foreground" instance=ExtResource("11_sne3y")]
+transform = Transform3D(0.153855, 0, -0.947921, 0, 0.960326, 0, 0.947921, 0, 0.153855, 118, 2.09367, 4.6)
+
+[node name="Grass_Common_Tall" parent="Foreground/Silhouette9" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_aova1")
+
+[node name="FrontBankLow" type="MeshInstance3D" parent="Foreground"]
+transform = Transform3D(95, 0, 0, 0, 3, 0, 0, 0, 3.2, 13.5, -3, 5.9)
+material_override = SubResource("StandardMaterial3D_ilgco")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="FrontBankShelf" type="MeshInstance3D" parent="Foreground"]
+transform = Transform3D(31, 0, 0, 0, 3, 0, 0, 0, 3.2, 76.5, 1, 5.9)
+material_override = SubResource("StandardMaterial3D_ilgco")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="FrontBankFar" type="MeshInstance3D" parent="Foreground"]
+transform = Transform3D(30, 0, 0, 0, 3, 0, 0, 0, 3.2, 127, 1, 5.9)
+material_override = SubResource("StandardMaterial3D_ilgco")
+mesh = SubResource("BoxMesh_gnxci")
+
+[node name="Wagon" parent="Foreground" instance=ExtResource("60_65wir")]
+transform = Transform3D(1.36963, 0, 0.611641, 0, 1.5, 0, -0.611641, 0, 1.36963, 31, -2.6, 4.6)
+
+[node name="Prop_Wagon" parent="Foreground/Wagon" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_scncl")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.994522, 0.104528, 0, -0.104528, 0.994522, 20, 3.2, 11)
+attributes = SubResource("CameraAttributesPractical_a8tkk")
+current = true
+fov = 52.0
+
+[editable path="Terrain/Scree/Scree0"]
+[editable path="Terrain/Scree/Scree1"]
+[editable path="Terrain/Scree/Scree2"]
+[editable path="Terrain/Scree/Scree3"]
+[editable path="Terrain/Scree/Scree4"]
+[editable path="Terrain/Scree/Scree5"]
+[editable path="Terrain/Scree/Scree6"]
+[editable path="Terrain/TrackCreep/Creep0"]
+[editable path="Terrain/TrackCreep/Creep1"]
+[editable path="Terrain/TrackCreep/Creep2"]
+[editable path="Terrain/TrackCreep/Creep3"]
+[editable path="Terrain/TrackCreep/Creep4"]
+[editable path="Terrain/TrackCreep/Creep5"]
+[editable path="Terrain/TrackCreep/Creep6"]
+[editable path="Terrain/TrackCreep/Creep7"]
+[editable path="Terrain/TrackCreep/Creep8"]
+[editable path="Terrain/TrackCreep/Creep9"]
+[editable path="Terrain/TrackCreep/Creep10"]
+[editable path="Terrain/TrackCreep/Creep11"]
+[editable path="Terrain/TrackCreep/Creep12"]
+[editable path="Terrain/TrackCreep/Creep13"]
+[editable path="Terrain/TrackCreep/Creep14"]
+[editable path="Terrain/TrackCreep/Creep15"]
+[editable path="Terrain/TrackCreep/Creep16"]
+[editable path="Terrain/TrackCreep/Creep17"]
+[editable path="Terrain/TrackCreep/Creep22"]
+[editable path="Terrain/TrackCreep/Creep23"]
+[editable path="Terrain/TrackCreep/Creep24"]
+[editable path="Terrain/TrackCreep/Creep25"]
+[editable path="Terrain/PathStones/Worn0"]
+[editable path="Terrain/PathStones/Worn1"]
+[editable path="Terrain/PathStones/Worn2"]
+[editable path="Terrain/PathStones/Worn3"]
+[editable path="Terrain/PathStones/Worn4"]
+[editable path="Terrain/PathStones/Worn5"]
+[editable path="Terrain/PathStones/Worn7"]
+[editable path="FarBand/FarTreeline/FarTree0"]
+[editable path="FarBand/FarTreeline/FarTree1"]
+[editable path="FarBand/FarTreeline/FarTree2"]
+[editable path="FarBand/FarTreeline/FarTree3"]
+[editable path="FarBand/FarTreeline/FarTree4"]
+[editable path="FarBand/FarTreeline/FarTree5"]
+[editable path="FarBand/FarTreeline/FarTree6"]
+[editable path="FarBand/FarTreeline/FarTree7"]
+[editable path="FarBand/FarTreeline/FarTree8"]
+[editable path="FarBand/FarTreeline/FarTree9"]
+[editable path="FarBand/FarTreeline/FarTree10"]
+[editable path="FarBand/FarTreeline/FarTree11"]
+[editable path="FarBand/FarTreeline/FarTree12"]
+[editable path="FarBand/FarTreeline/FarTree13"]
+[editable path="FarBand/FarTreeline/FarTree14"]
+[editable path="FarBand/FarTreeline/FarTree15"]
+[editable path="FarBand/FarTreeline/FarTree16"]
+[editable path="FarBand/FarTreeline/FarTree17"]
+[editable path="FarBand/FarTreeline/FarTree18"]
+[editable path="FarBand/FarTreeline/FarTree19"]
+[editable path="FarBand/FarTreeline/FarTree20"]
+[editable path="FarBand/FarTreeline/FarTree21"]
+[editable path="FarBand/FarTreeline/FarTree22"]
+[editable path="FarBand/FarTreeline/FarTree23"]
+[editable path="FarBand/FarTreeline/FarTree24"]
+[editable path="FarBand/FarTreeline/FarTree25"]
+[editable path="FarBand/FarTreeline/FarTree26"]
+[editable path="FarBand/FarTreeline/FarTree27"]
+[editable path="FarBand/FarTreeline/FarTree28"]
+[editable path="FarBand/FarTreeline/FarTree29"]
+[editable path="MidBand/MidTree0"]
+[editable path="MidBand/MidTree1"]
+[editable path="MidBand/MidTree2"]
+[editable path="MidBand/MidTree3"]
+[editable path="MidBand/MidTree4"]
+[editable path="MidBand/MidTree5"]
+[editable path="MidBand/MidTree6"]
+[editable path="MidBand/MidTree7"]
+[editable path="MidBand/MidTree8"]
+[editable path="MidBand/MidTree9"]
+[editable path="MidBand/MidTree10"]
+[editable path="MidBand/MidTree11"]
+[editable path="MidBand/MidTree12"]
+[editable path="MidBand/MidTree13"]
+[editable path="MidBand/MidTree14"]
+[editable path="MidBand/MidTree15"]
+[editable path="MidBand/MidTree16"]
+[editable path="MidBand/MidTree17"]
+[editable path="MidBand/MidTree18"]
+[editable path="MidBand/MidTree19"]
+[editable path="MidBand/MidTree20"]
+[editable path="MidBand/MidTree21"]
+[editable path="MidBand/MidTree22"]
+[editable path="MidBand/MidTree23"]
+[editable path="MidBand/MidTree24"]
+[editable path="MidBand/MidTree25"]
+[editable path="MidBand/MidTree26"]
+[editable path="MidBand/MidTree27"]
+[editable path="MidBand/MidTree28"]
+[editable path="MidBand/MidTree29"]
+[editable path="MidBand/MidTree30"]
+[editable path="MidBand/MidTree31"]
+[editable path="MidBand/MidTree32"]
+[editable path="NearBand/WoodTree0"]
+[editable path="NearBand/WoodTree1"]
+[editable path="NearBand/WoodTree2"]
+[editable path="NearBand/WoodTree3"]
+[editable path="NearBand/WoodTree4"]
+[editable path="NearBand/WoodTree5"]
+[editable path="NearBand/WoodTree6"]
+[editable path="NearBand/WoodTree7"]
+[editable path="NearBand/WoodTree8"]
+[editable path="NearBand/WoodTree9"]
+[editable path="NearBand/WoodTree10"]
+[editable path="NearBand/WoodTree11"]
+[editable path="NearBand/WoodTree12"]
+[editable path="NearBand/WoodTree13"]
+[editable path="NearBand/WoodTree14"]
+[editable path="NearBand/WoodTree15"]
+[editable path="NearBand/WoodTree16"]
+[editable path="NearBand/WoodTree17"]
+[editable path="NearBand/WoodTree18"]
+[editable path="NearBand/WoodTree19"]
+[editable path="NearBand/WoodTree20"]
+[editable path="NearBand/WoodTree21"]
+[editable path="NearBand/WoodTree22"]
+[editable path="NearBand/NearTree0"]
+[editable path="NearBand/NearTree1"]
+[editable path="NearBand/NearTree2"]
+[editable path="NearBand/NearTree3"]
+[editable path="NearBand/NearTree4"]
+[editable path="NearBand/NearTree7"]
+[editable path="NearBand/Under0"]
+[editable path="NearBand/Under1"]
+[editable path="NearBand/Under2"]
+[editable path="NearBand/Under3"]
+[editable path="NearBand/Under4"]
+[editable path="NearBand/Under5"]
+[editable path="NearBand/Under6"]
+[editable path="NearBand/Under7"]
+[editable path="NearBand/Under8"]
+[editable path="NearBand/Under9"]
+[editable path="NearBand/Under10"]
+[editable path="NearBand/Under11"]
+[editable path="NearBand/Under12"]
+[editable path="NearBand/Under13"]
+[editable path="NearBand/Under14"]
+[editable path="NearBand/Under15"]
+[editable path="NearBand/Under16"]
+[editable path="NearBand/Under17"]
+[editable path="NearBand/Under22"]
+[editable path="NearBand/Under23"]
+[editable path="NearBand/NearRock0"]
+[editable path="NearBand/NearRock1"]
+[editable path="NearBand/NearRock2"]
+[editable path="NearBand/NearRock3"]
+[editable path="NearBand/Verge0"]
+[editable path="NearBand/Verge1"]
+[editable path="NearBand/Verge2"]
+[editable path="NearBand/Verge3"]
+[editable path="NearBand/Verge4"]
+[editable path="NearBand/Verge5"]
+[editable path="NearBand/Verge6"]
+[editable path="NearBand/Verge7"]
+[editable path="NearBand/Verge8"]
+[editable path="NearBand/Verge9"]
+[editable path="NearBand/Verge10"]
+[editable path="NearBand/Verge11"]
+[editable path="NearBand/Verge12"]
+[editable path="NearBand/Verge16"]
+[editable path="NearBand/Verge17"]
+[editable path="NearBand/Verge18"]
+[editable path="NearBand/Debris0"]
+[editable path="NearBand/Debris1"]
+[editable path="NearBand/Debris2"]
+[editable path="NearBand/Debris3"]
+[editable path="NearBand/Debris4"]
+[editable path="NearBand/Debris5"]
+[editable path="NearBand/Debris6"]
+[editable path="NearBand/Debris7"]
+[editable path="NearBand/Debris8"]
+[editable path="NearBand/Debris9"]
+[editable path="NearBand/Debris10"]
+[editable path="NearBand/Debris14"]
+[editable path="Camp/LeanTo/Tent"]
+[editable path="Camp/LeanTo/TentCrate"]
+[editable path="Camp/LeanTo/Overgrowth"]
+[editable path="Camp/FireRing_obj02/Bonfire"]
+[editable path="Camp/FireRing_obj02/LogSpare"]
+[editable path="Camp/FireRing_obj02/CookPot"]
+[editable path="Camp/Cups_obj01/MugWhole"]
+[editable path="Camp/Cups_obj01/MugTipped"]
+[editable path="Camp/DryWell_obj08/Rope"]
+[editable path="Camp/DryWell_obj08/Bucket"]
+[editable path="Camp/HeavySlab_obj06/Rock/Mass"]
+[editable path="Camp/HeavySlab_obj06/Rock/Shard"]
+[editable path="Camp/HeavySlab_obj06/Rock/Shard2"]
+[editable path="Camp/HeavySlab_obj06/Prop"]
+[editable path="Camp/HeavySlab_obj06/Chip0"]
+[editable path="Camp/HeavySlab_obj06/Chip1"]
+[editable path="Camp/Foliage_obj07/Plant0"]
+[editable path="Camp/Foliage_obj07/Plant1"]
+[editable path="Camp/Foliage_obj07/Plant2"]
+[editable path="Camp/Foliage_obj07/Fern0"]
+[editable path="Camp/Foliage_obj07/Bush0"]
+[editable path="Camp/Foliage_obj07/Bush1"]
+[editable path="Camp/BootLedge_obj03/LipRockA"]
+[editable path="Camp/BootLedge_obj03/LipRockB"]
+[editable path="Camp/BootLedge_obj03/LipRockC"]
+[editable path="Camp/BootLedge_obj03/FaceRockA"]
+[editable path="Camp/BootLedge_obj03/FaceRockB"]
+[editable path="Camp/TallyTree_obj12/Trunk"]
+[editable path="Camp/CountShelf/ShelfRockA"]
+[editable path="Camp/CountShelf/ShelfRockB"]
+[editable path="Camp/CountShelf/ShelfRockC"]
+[editable path="Camp/Bedrolls_obj04/PackHis"]
+[editable path="Camp/Bedrolls_obj04/BarrelSpare"]
+[editable path="Camp/Gateposts/PostFootL"]
+[editable path="Camp/Gateposts/PostFootR"]
+[editable path="Foreground/Silhouette0"]
+[editable path="Foreground/Silhouette1"]
+[editable path="Foreground/Silhouette2"]
+[editable path="Foreground/Silhouette3"]
+[editable path="Foreground/Silhouette4"]
+[editable path="Foreground/Silhouette5"]
+[editable path="Foreground/Silhouette6"]
+[editable path="Foreground/Silhouette7"]
+[editable path="Foreground/Silhouette8"]
+[editable path="Foreground/Silhouette9"]
+[editable path="Foreground/Wagon"]

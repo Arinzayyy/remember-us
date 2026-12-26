@@ -16,12 +16,13 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 config/name="Remember Us — M1 Prototype"
 config/description="Grey-box prototype: shared emotion sync, memory gate, tug-of-war mash-off."
-run/main_scene="res://scenes/main.tscn"
+run/main_scene="res://scenes/select.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]
 
 InputSetup="*res://scripts/input_setup.gd"
+Casting="*res://scripts/casting.gd"
 
 [display]
 
